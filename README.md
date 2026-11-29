@@ -78,7 +78,7 @@ Prises sur l'application lancée en local, avec les réglages par défaut (DAX r
 
 ## Limites
 
-Yahoo Finance est une source non officielle, réservée à un usage personnel. Elle suffit pour un prototype, pas pour un outil en production, qui demanderait une source sous licence. C'est aussi pour cette raison que le dépôt est privé.
+Yahoo Finance est une source non officielle, réservée à un usage personnel. Elle suffit pour un prototype, pas pour un outil en production, qui demanderait une source sous licence. Les données incluses dans ce dépôt servent uniquement à faire tourner et à vérifier ce test technique ; elles ne sont pas destinées à être réutilisées.
 
 Les données s'arrêtent au 25 novembre 2026, et les deux ou trois dernières séances peuvent encore être révisées par le fournisseur (je l'ai constaté sur le 26 novembre).
 

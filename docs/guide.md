@@ -180,7 +180,7 @@ Le cahier de structure a été écrit avant le développement. Voici ce qui a é
 | Point du cahier | Réalisé | Écart et raison |
 |---|---|---|
 | Lancer et tester l'app, même sans réseau | Oui, données incluses, plus un Dockerfile | Le lien Streamlit Cloud reste à créer au moment du dépôt (voir section 8) |
-| Code consultable, modules séparés | Oui : données, calculs, graphiques, interface | Dépôt privé plutôt que public, à cause des conditions d'usage de Yahoo |
+| Code consultable, modules séparés | Oui : données, calculs, graphiques, interface | |
 | Démarche compréhensible | README, ce guide, onglet Méthodologie | |
 | Source Yahoo Finance avec copie locale | Oui | Appel direct de l'API chart plutôt que `yfinance`, pour garder la réponse brute et obtenir à la fois les clôtures brutes et ajustées |
 | SMA Solar comme titre principal, Siemens Energy en second | Siemens Energy seul | J'ai préféré auditer un titre à fond (calendrier, dividendes, recoupements, presse) plutôt que deux superficiellement. Le téléchargement et l'audit acceptent n'importe quel titre Xetra |
@@ -204,8 +204,8 @@ Le cahier de structure a été écrit avant le développement. Voici ce qui a é
 
 ## 8. Déploiement
 
-- **Dépôt GitHub privé**, partagé avec les évaluateurs.
-- **Streamlit Community Cloud** : relier le dépôt, choisir `app/streamlit_app.py` comme fichier principal ; `app/requirements.txt` est détecté automatiquement. Garder l'application privée.
+- **Dépôt GitHub public**, consultable sans invitation. Les données Yahoo qu'il contient servent uniquement à reproduire ce test.
+- **Streamlit Community Cloud** : relier le dépôt, choisir `app/streamlit_app.py` comme fichier principal ; `app/requirements.txt` est détecté automatiquement.
 - **Docker** : `docker build -t volta .` puis `docker run -p 8501:8501 volta`. L'image ne contient que l'application et ses données.
 
 ## 9. Conventions
