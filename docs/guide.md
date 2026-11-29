@@ -29,7 +29,9 @@ Tout est recalculé à chaque changement.
 
 Le bandeau résume la situation en une phrase. Sa couleur dépend du percentile de la volatilité du jour sur la période choisie : rouge à partir du 95e (extrême), orange à partir du 80e (élevée), vert en dessous du 20e (basse), neutre entre les deux.
 
-Les six indicateurs : volatilité réalisée, percentile, z-score, volatilité relative au DAX, bêta sur un an, VaR à un jour à 99 % avec le résultat de son backtest. Chaque carte porte une mini-courbe des 60 dernières séances.
+Sous le titre, la date de la dernière séance validée et une note sur les séances provisoires exclues.
+
+Les six indicateurs : volatilité réalisée, percentile, z-score, volatilité relative au DAX, bêta sur un an, VaR à un jour à 99 % avec le verdict de son backtest (« non rejeté » plutôt que « validé » : un test qui ne détecte pas de défaut ne prouve pas que le modèle est parfait). Chaque carte porte une mini-courbe des 60 dernières séances.
 
 ### Onglets
 
@@ -37,8 +39,8 @@ Les six indicateurs : volatilité réalisée, percentile, z-score, volatilité r
 |---|---|---|
 | Historique | Comment la volatilité a-t-elle évolué ? | Volatilité clôture à clôture, Yang-Zhang et EWMA face au DAX, zone du 10e au 90e percentile, médiane, événements annotés ; cours et baisse depuis le plus haut ; jours de choc ; plus fortes variations avec leur cause vérifiée |
 | Est-ce anormal ? | Où se situe aujourd'hui ? | Distribution historique avec la valeur du jour ; cône de volatilité ; percentile au jour le jour ; repères et grille de lecture |
-| Comparaison DAX | Risque propre au titre ou risque de marché ? | Bêta et corrélation glissants, volatilité relative, nuage des rendements quotidiens |
-| Risque extrême | Quelle perte possible demain, et le modèle est-il fiable ? | Rendements face à la VaR de la veille, backtests de Kupiec et Christoffersen, mesures de risque du jour |
+| Comparaison DAX | Risque propre au titre ou risque de marché ? | Bêta et corrélation glissants, sur deux graphiques séparés (échelles différentes), volatilité relative, nuage des rendements quotidiens |
+| Risque extrême | Quelle perte possible demain, et le modèle est-il fiable ? | Rendements face à la VaR de la veille ; verdict des backtests à 99 % et 95 % avec le nombre de dépassements, le taux observé et les p-values de Kupiec et de couverture conditionnelle ; mesures de risque du jour |
 | Prévisions | Que prévoient les modèles, et lequel croire ? | Trajectoire GJR-GARCH avec sa marge d'erreur, EWMA, tableau par horizon, comparaison hors échantillon des sept modèles |
 | Méthodologie et données | D'où viennent les chiffres ? | Source, audit, méthodes, limites, export CSV (séparateur point-virgule, virgule décimale) |
 
@@ -120,7 +122,7 @@ Réglages par défaut : DAX rendement total, tout l'historique, fenêtre de 21 s
 | Volatilité relative au DAX | 3,6 fois |
 | Bêta sur un an | 1,86 (R² de 0,35) |
 | Jours de choc depuis la cotation | 21 |
-| VaR à un jour à 99 % | 11,6 %, backtest validé |
+| VaR à un jour à 99 % | 11,6 %, backtest non rejeté (8 dépassements pour 4,8 attendus) |
 | Baisse depuis le plus haut | 40 % (au pire 79,6 % en octobre 2023) |
 
 ### Modèles de prévision, période de test 2025-2026
@@ -141,8 +143,8 @@ Perte QLIKE, plus basse est meilleure.
 
 | Modèle | Dépassements à 99 % (4,8 attendus) | 99 % | 95 % |
 |---|---|---|---|
-| Simulation historique filtrée | 8 | validé | rejeté |
-| GJR-GARCH-t | 7 | validé | rejeté |
+| Simulation historique filtrée | 8 | non rejeté | rejeté |
+| GJR-GARCH-t | 7 | non rejeté | rejeté |
 | Historique sur 250 jours | 12 | rejeté | rejeté |
 
 À 95 %, tous les modèles sont dépassés trop souvent (7 à 8,5 % des séances au lieu de 5 %). L'application met donc en avant le chiffre à 99 % et le dit.
@@ -151,13 +153,13 @@ Perte QLIKE, plus basse est meilleure.
 
 ## 5. Tests et reproductibilité
 
-57 tests automatisés.
+61 tests automatisés.
 
 | Phase | Tests | Ce qu'ils vérifient |
 |---|---|---|
 | Données | 12 | Parsing sans altération, précision des flottants, jours fériés Xetra, règles OHLC, EWMA sans regard vers le futur, ajustement des dividendes, relances réseau, non-écrasement, parité entre les versions Python et JavaScript de l'audit |
 | Modélisation | 14 | Contrats de données, absence de fuite (on brouille le futur, rien ne doit changer dans le passé), purge, estimateurs qui retrouvent une volatilité simulée de 30 %, modèles insensibles aux données postérieures à leur estimation, valeurs de référence de QLIKE, Kupiec et Christoffersen |
-| Dashboard | 31 | Mise en forme, percentile, régime, bêta, cône, jours de choc calculés avec la seule volatilité de la veille, verdict de backtest, et chacun des six onglets pour chacune des 24 combinaisons de réglages |
+| Dashboard | 35 | Mise en forme, percentile (jamais « plus de 100 % »), régime, bêta, cône, jours de choc calculés avec la seule volatilité de la veille, verdict de backtest formulé statistiquement, et chacun des six onglets pour chacune des 24 combinaisons de réglages |
 
 Les versions des bibliothèques sont figées et les empreintes SHA-256 des entrées et sorties sont consignées à chaque étape. Sur une même machine, une reconstruction complète redonne des données, rapports et figures identiques à l'octet (seul l'horodatage des manifestes change). D'une machine à l'autre, les optimiseurs numériques peuvent différer dans les derniers chiffres : le workflow `.github/workflows/tests.yml` relance donc tout à chaque push, puis `analytics/scripts/check_reproduction.py` vérifie que chaque valeur reconstruite correspond à celle du dépôt à 0,1 % près. Sur le serveur de GitHub, l'écart observé est de l'ordre de 10⁻⁵, dû à l'optimiseur du GARCH.
 
@@ -198,7 +200,7 @@ Le cahier de structure a été écrit avant le développement. Voici ce qui a é
 | Cinq onglets | Six | « Chocs » est intégré à l'historique ; « Risque extrême » et « Prévisions » sont ajoutés |
 | Sélecteur 1A, 3A, 5A, Max sur les graphiques temporels | Oui | |
 | `@st.cache_data` | Remplacé par `st.cache_resource` et des onglets calculés à la demande | Plus rapide, voir section 6 |
-| Tests sur données simulées, CSV mal formés, application | Oui, 57 tests | |
+| Tests sur données simulées, CSV mal formés, application | Oui, 61 tests | |
 | Comparaison à une source publique | Oui, Stooq sur 33 séances | |
 | Date des données dans le README et l'app | Oui | |
 

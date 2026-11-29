@@ -3,7 +3,7 @@
 En résumé :
 - Les données sont préparées point-in-time et chaque étape est testée contre les fuites d'information.
 - Sur une période de test de 23 mois, aucun modèle ne bat la simple volatilité EWMA de façon statistiquement significative. EWMA, GARCH et HAR sont statistiquement indiscernables ; LightGBM et Ridge font significativement moins bien.
-- Pour la VaR à 1 jour à 99 %, la simulation historique filtrée (EWMA) et GJR-GARCH passent les backtests ; la VaR historique simple échoue.
+- Pour la VaR à 1 jour à 99 %, la simulation historique filtrée (EWMA) et GJR-GARCH ne sont pas rejetées par les backtests (ce qui ne prouve pas une calibration parfaite) ; la VaR historique simple est rejetée.
 - La volatilité de Siemens Energy est dominée par des sauts, ce qui limite ce que peut faire n'importe quel prévisionniste. Le dashboard doit donc mettre en avant des mesures de risque descriptives et présenter les prévisions avec leur incertitude.
 
 ## 1. Bonnes pratiques de ML appliquées

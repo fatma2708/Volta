@@ -5,7 +5,7 @@ Application web qui montre en un coup d'œil si la volatilité de Siemens Energy
 ```bash
 pip install -r requirements.txt
 streamlit run streamlit_app.py      # http://localhost:8501
-pytest -q                           # 31 tests (environ 20 s)
+pytest -q                           # 35 tests (environ 25 s)
 ```
 
 ![Onglet Historique](../docs/captures/1_historique.png)
@@ -80,6 +80,6 @@ cd ../analytics && bash run_all.sh       # régénère aussi app/data/
 
 La page se lit de haut en bas : le verdict en une phrase, puis six indicateurs, puis un onglet par question. Chaque graphique a un titre qui énonce ce qu'il montre (« Le cours est 40 % sous son plus haut »).
 
-Les nombres suivent l'usage français : virgule décimale, espace fine avant `%`, dates du type « 25 nov. 2026 », vrai signe moins. La palette (bleu, orange, vert d'eau, ambre) a été vérifiée pour le daltonisme et le contraste ; le rouge et le vert sont réservés aux statuts et toujours accompagnés d'un mot (« validé », « rejeté »).
+Les nombres suivent l'usage français : virgule décimale, espace fine avant `%`, dates du type « 25 nov. 2026 », vrai signe moins. La palette (bleu, orange, vert d'eau, ambre) a été vérifiée pour le daltonisme et le contraste ; le rouge et le vert sont réservés aux statuts et toujours accompagnés d'un mot (« non rejeté », « rejeté »).
 
 Les prévisions sont montrées avec leur marge d'erreur mesurée hors échantillon, la VaR avec son backtest, et une cause n'est donnée pour un grand mouvement que si elle a été vérifiée.

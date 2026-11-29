@@ -16,6 +16,19 @@ def _p_value(p: float) -> str:
     return "< 0,01" if p < 0.01 else F.num(p, 2)
 
 
+def _reading(qlike: pd.DataFrame, dm: dict) -> str:
+    """Lecture du tableau, rédigée à partir des p-values : quels écarts face à HAR sont significatifs, et dans quel sens."""
+    simple = ["ewma", "garch_t", "gjr_garch_t"]
+    tied = all(dm[(m, h)] > 0.05 for m in simple for h in (5, 21))
+    worse = [f"{MODEL_NAMES[m]} à {h} séances" for m in ("ridge", "lightgbm") for h in (5, 21)
+             if dm[(m, h)] < 0.05 and qlike.loc[m, h] > qlike.loc["har", h]]
+    text = ("EWMA, GARCH, GJR-GARCH et HAR sont statistiquement à égalité aux deux horizons. " if tied
+            else "Les modèles classiques ne sont pas tous à égalité avec HAR. ")
+    if worse:
+        text += f"Font significativement moins bien que HAR : {', '.join(worse)}. "
+    return text + "Le dashboard affiche donc EWMA et GJR-GARCH-t, les plus simples parmi les meilleurs."
+
+
 def render(ctx: Context) -> None:
     """Trajectoire prévue, tableau par horizon et comparaison hors échantillon des modèles."""
     fc = ctx.snap["forecast"]
@@ -23,7 +36,11 @@ def render(ctx: Context) -> None:
     log_error = fc["test_rmse_logvol"]["21"]           # erreur typique (RMSE du log de la vol.) mesurée sur 2025-2026
     as_of = pd.Timestamp(ctx.snap["as_of"])
     with st.container(border=True):
-        st.markdown(f"### Les modèles anticipent un reflux de {F.pct(ctx.today, 0)} vers environ {F.pct(gjr['long_run_vol'], 0)}")
+        now21 = float(ctx.daily["vol_cc_21"].iloc[-1])
+        move = ("un reflux" if gjr["long_run_vol"] < 0.95 * now21
+                else "une remontée" if gjr["long_run_vol"] > 1.05 * now21 else "une stabilité")
+        st.markdown(f"### Les modèles anticipent {move} de la volatilité 21 séances, de {F.pct(now21, 0)} vers environ "
+                    f"{F.pct(gjr['long_run_vol'], 0)}")
         st.caption("Volatilité réalisée 21 séances (6 derniers mois), trajectoire GJR-GARCH-t sur 63 séances avec sa marge "
                    "d'erreur typique, et EWMA (constante par construction).")
         chart(("forecast",), lambda: charts.forecast(ctx.daily["vol_cc_21"].iloc[-126:], fc["ewma_vol"], gjr["path"],
@@ -51,6 +68,4 @@ def render(ctx: Context) -> None:
                 for m in qlike.index]
         st.markdown(table([("Modèle", False), ("QLIKE 5 j", True), ("p DM", True), ("QLIKE 21 j", True), ("p DM", True)], rows),
                     unsafe_allow_html=True)
-        st.markdown(note("EWMA, GARCH et HAR sont statistiquement à égalité ; les modèles de machine learning font "
-                         "significativement moins bien sur ce titre unique dominé par les sauts. Le dashboard affiche donc "
-                         "EWMA et GJR-GARCH-t.", top_margin=True), unsafe_allow_html=True)
+        st.markdown(note(_reading(qlike, dm), top_margin=True), unsafe_allow_html=True)

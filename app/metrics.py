@@ -2,6 +2,8 @@
 ce dont les onglets ont besoin pour les réglages choisis."""
 from __future__ import annotations
 
+import math
+
 from dataclasses import dataclass
 
 import numpy as np
@@ -33,6 +35,41 @@ def rolling_beta_corr(r: pd.Series, rb: pd.Series, window: int) -> tuple[pd.Seri
     return beta, r.rolling(window).corr(rb)
 
 
+def share_below(x: pd.Series) -> float:
+    """Part des séances (hors aujourd'hui) dont la valeur est strictement inférieure à celle du jour."""
+    x = x.dropna()
+    past = x.iloc[:-1]
+    return float((past < x.iloc[-1]).mean()) if len(past) else 0.0
+
+
+def is_period_high(x: pd.Series) -> bool:
+    """Vrai si la valeur du jour est la plus haute de la série."""
+    x = x.dropna()
+    return bool(x.iloc[-1] >= x.max())
+
+
+def rank_text(x: pd.Series) -> str:
+    """« plus haute que 87 % des séances », ou « au plus haut de la période » : jamais « plus de 100 % »."""
+    if is_period_high(x):
+        return "au plus haut de la période"
+    return f"plus haute que {math.floor(share_below(x) * 100)} % des séances"
+
+
+def rank_short(x: pd.Series) -> str:
+    """Version courte de rank_text pour les cartes indicateurs."""
+    return "record de la période" if is_period_high(x) else f"> {math.floor(share_below(x) * 100)} % des séances"
+
+
+def trend_reference(window: int) -> tuple[str, str]:
+    """Colonne et libellé de la volatilité de référence pour la tendance : 6 mois, ou 1 an si la fenêtre fait déjà 6 mois."""
+    return ("vol_cc_252", "son niveau à 1 an") if window >= 126 else ("vol_cc_126", "son niveau à 6 mois")
+
+
+def backtest_label(row: dict) -> str:
+    """Verdict statistique d'un backtest de VaR : ne pas rejeter un modèle ne prouve pas qu'il est bien calibré."""
+    return "non rejeté" if backtest_passed(row) else "rejeté"
+
+
 def percentile_of_last(x: pd.Series) -> float:
     """Part des valeurs de la série inférieures ou égales à la dernière valeur."""
     x = x.dropna()
@@ -50,10 +87,10 @@ def regime(percentile: float) -> tuple[str, str]:
     return "normale", "neutral"
 
 
-def trend_text(vol_short: float, vol_long: float) -> str:
-    """Compare la volatilité courte à la volatilité sur 6 mois (126 séances)."""
+def trend_text(vol_short: float, vol_long: float, label: str = "son niveau à 6 mois") -> str:
+    """Compare la volatilité de la fenêtre choisie à une volatilité de référence plus longue."""
     ratio = vol_short / vol_long
-    ref = f"son niveau à 6 mois ({F.pct(vol_long, 0)})"
+    ref = f"{label} ({F.pct(vol_long, 0)})"
     if ratio > S.TREND_UP:
         return f"en hausse par rapport à {ref}"
     if ratio < S.TREND_DOWN:
@@ -97,7 +134,7 @@ def shock_days(daily: pd.DataFrame, k: float = S.SHOCK_K) -> pd.Series:
 
 
 def backtest_passed(row: dict) -> bool:
-    """Un modèle de VaR est validé si le test de Kupiec ET le test conjoint ont p > 0,05."""
+    """Un modèle de VaR n'est pas rejeté si le test de Kupiec ET le test conjoint ont p > 0,05."""
     return row["p_pof"] > 0.05 and row["p_cc"] > 0.05
 
 
@@ -148,9 +185,11 @@ def build_context(daily: pd.DataFrame, snap: dict, benchmark: str, period: str, 
     beta, corr = rolling_beta_corr(r, rb, S.BETA_WINDOW)
     label, tone = regime(percentile)
     period_text = "depuis la cotation" if S.PERIODS[period] is None else f"sur {period}"
-    verdict = (f"Volatilité {label} : {F.pct(today)} annualisée ({window} séances), "
-               f"{F.ordinal(round(percentile * 100))} percentile {period_text}, "
-               f"{trend_text(today, float(daily['vol_cc_126'].iloc[-1]))}.")
+    ref_col, ref_label = trend_reference(window)
+    position = ("au plus haut " + period_text if is_period_high(vol_period)
+                else f"{F.ordinal(round(percentile * 100))} percentile {period_text}")
+    verdict = (f"Volatilité {label} : {F.pct(today)} annualisée ({window} séances), {position}, "
+               f"{trend_text(today, float(daily[ref_col].iloc[-1]), ref_label)}.")
     return Context(daily=daily, snap=snap, benchmark=benchmark, period=period, window=window, r=r, rb=rb, vol=vol,
                    bench_vol=bench_vol, vol_period=vol_period, today=today, percentile=percentile,
                    zscore=float((today - vol_period.mean()) / vol_period.std()), median=float(vol_period.median()),

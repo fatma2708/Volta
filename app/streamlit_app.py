@@ -68,7 +68,8 @@ def sidebar(snap: dict) -> tuple[str, str, int]:
 def header_and_kpis(ctx: M.Context) -> None:
     """Titre, bandeau de verdict et rangée des six indicateurs."""
     st.markdown(f'<div class="v-title"><h1>Siemens Energy : suivi de la volatilité</h1>'
-                f'<span class="v-date">au {F.date(ctx.snap["as_of"])}</span></div>', unsafe_allow_html=True)
+                f'<span class="v-date">dernière séance validée : {F.date(ctx.snap["as_of"])}</span></div>'
+                f'<div class="v-fresh">{S.FRESHNESS_NOTE}</div>', unsafe_allow_html=True)
     st.markdown(banner(ctx.verdict, ctx.tone), unsafe_allow_html=True)
 
     def spark(series: pd.Series, color: str) -> str:
@@ -79,7 +80,7 @@ def header_and_kpis(ctx: M.Context) -> None:
     cards = [
         kpi_card(f"Volatilité réalisée {ctx.window} j", F.pct(ctx.today), f"médiane : {F.pct(ctx.median, 0)}", spark(ctx.vol, S.BLUE)),
         kpi_card("Percentile historique" if S.PERIODS[ctx.period] is None else f"Percentile sur {ctx.period}",
-                 F.ordinal(round(ctx.percentile * 100)), f"> {F.pct(ctx.percentile, 0)} des séances", spark(ctx.vol, S.AMBER),
+                 F.ordinal(round(ctx.percentile * 100)), M.rank_short(ctx.vol_period), spark(ctx.vol, S.AMBER),
                  tone={"bad": "bad", "warn": "warn"}.get(ctx.tone, "")),
         kpi_card("Z-score", f"{F.signed(ctx.zscore, 1)} σ",
                  f"moyenne : {F.pct(ctx.vol_period.mean(), 0)}", spark(ctx.vol, S.BLUE)),
@@ -87,7 +88,8 @@ def header_and_kpis(ctx: M.Context) -> None:
                  spark(ctx.vol / ctx.bench_vol, S.ORANGE)),
         kpi_card("Bêta vs DAX (1 an)", F.num(float(ctx.beta.iloc[-1]), 2), f"R² {F.num(float(ctx.corr.iloc[-1]) ** 2, 2)}",
                  spark(ctx.beta, S.TEAL)),
-        kpi_card("VaR 1 jour 99 %", F.pct(float(ctx.daily["var_fhs_99"].iloc[-1])), f"backtest {'validé' if var_ok else 'rejeté'}",
+        kpi_card("VaR 1 jour 99 %", F.pct(float(ctx.daily["var_fhs_99"].iloc[-1])),
+                 f"backtest {M.backtest_label(var_row)}",
                  spark(ctx.daily["var_fhs_99"], S.BLUE), secondary_class="pos" if var_ok else "neg"),
     ]
     for column, card in zip(st.columns(6, gap="small"), cards):

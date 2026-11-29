@@ -16,8 +16,8 @@ def render(ctx: Context) -> None:
     higher = int((ctx.vol_period > ctx.today).sum())
     last_high = M.last_time_at_least(ctx.vol)
     with st.container(border=True):
-        st.markdown(f"### La volatilité {ctx.window} séances du jour ({F.pct(ctx.today)}) dépasse "
-                    f"{F.pct(ctx.percentile, 0)} des séances {ctx.period_text}")
+        st.markdown(f"### La volatilité {ctx.window} séances du jour ({F.pct(ctx.today)}) est "
+                    f"{M.rank_text(ctx.vol_period)} {ctx.period_text}")
         when = (f"Dernière fois au moins aussi haute : {F.date(last_high)}." if last_high is not None
                 else "Elle n'a jamais été aussi haute auparavant.")
         st.caption(f"{F.num(higher, 0)} séances sur {F.num(len(ctx.vol_period), 0)} {ctx.period_text} ont connu une "
@@ -48,13 +48,17 @@ def render(ctx: Context) -> None:
         chart(("levels", *ctx.key), lambda: charts.volatility_with_levels(ctx.vol_period, levels))
     with right, st.container(border=True):
         st.markdown("### Comment lire")
-        vol126 = float(ctx.daily["vol_cc_126"].iloc[-1])
-        direction = "la tension est récente" if ctx.today > vol126 else "les dernières semaines sont plus calmes que le semestre"
+        ref_col, ref_label = M.trend_reference(ctx.window)
+        ref_vol = float(ctx.daily[ref_col].iloc[-1])
+        ref_window = ref_col.rsplit("_", 1)[1]
+        horizon = "l'année" if ref_window == "252" else "le semestre"
+        direction = ("la tension est récente" if ctx.today > ref_vol
+                     else f"la période récente est plus calme que {horizon}")
         st.markdown(note(
             f"<b>Niveau.</b> {F.pct(ctx.today)} contre une médiane de {F.pct(ctx.median)} {ctx.period_text} "
             f"(z = {F.signed(ctx.zscore, 1)}).<br><br>"
-            f"<b>Direction.</b> La volatilité {ctx.window} séances vaut {F.num(ctx.today / vol126, 2)} fois celle sur "
-            f"126 séances ({F.pct(vol126)}) : {direction}.<br><br>"
+            f"<b>Direction.</b> La volatilité {ctx.window} séances vaut {F.num(ctx.today / ref_vol, 2)} fois celle sur "
+            f"{ref_window} séances ({F.pct(ref_vol)}) : {direction}.<br><br>"
             f"<b>Contexte.</b> La volatilité de Siemens Energy est dominée par des sauts (résultats, prévisions, chocs "
             f"sectoriels). Ses rendements ont des queues très épaisses (loi de Student ajustée à "
             f"{F.num(ctx.snap['diagnostics']['t_dof'], 1)} degrés de liberté), d'où l'usage de percentiles plutôt que "

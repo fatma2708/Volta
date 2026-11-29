@@ -1,10 +1,25 @@
 # VOLTA : volatilité de Siemens Energy face au DAX
 
+[![Tests](https://github.com/fatma2708/volta/actions/workflows/tests.yml/badge.svg)](https://github.com/fatma2708/volta/actions/workflows/tests.yml)
+![Python](https://img.shields.io/badge/python-3.11%2B-blue)
+![Tests](https://img.shields.io/badge/tests-61-brightgreen)
+![Streamlit](https://img.shields.io/badge/app-Streamlit-red)
+
 Test technique pour Sanso Longchamp AM, novembre 2026. Fatma Ben Mlouka.
 
 Un dashboard web qui répond aux deux questions d'un gérant : comment la volatilité de Siemens Energy a évolué, et si son niveau actuel est inhabituel. Les données ont été auditées avant tout calcul, et les modèles de prévision ont été jugés sur une période qu'ils n'avaient jamais vue.
 
 ![Aperçu du dashboard](docs/apercu_dashboard.png)
+
+## Fonctionnalités
+
+- **Verdict en une phrase** et six indicateurs : volatilité réalisée, percentile, z-score, volatilité relative au DAX, bêta, VaR à 99 % avec le verdict de son backtest.
+- **Historique** : volatilité (clôture à clôture, Yang-Zhang, EWMA) face au DAX, événements vérifiés dans la presse, baisse depuis le plus haut, jours de choc.
+- **Caractère inhabituel** : distribution, cône de volatilité, percentile calculé chaque jour avec le seul passé.
+- **Comparaison au DAX** : bêta et corrélation glissants, volatilité relative, nuage des rendements.
+- **Risque extrême** : VaR à 99 % et 95 %, avec dépassements, tests de Kupiec et de couverture conditionnelle.
+- **Prévisions** : EWMA et GJR-GARCH-t avec leur marge d'erreur, comparés à HAR, Ridge et LightGBM en walk-forward.
+- **Réglages** : benchmark (DAX rendement total ou prix), période (1, 3, 5 ans ou tout), fenêtre (21, 63, 126 séances).
 
 ## Lancer l'application
 
@@ -19,13 +34,13 @@ L'application s'ouvre sur http://localhost:8501. Elle fonctionne sans réseau ni
 
 Avec Docker : `docker build -t volta .` puis `docker run -p 8501:8501 volta`.
 
-Pour tout reconstruire et lancer les 57 tests (environ 3 minutes) :
+Pour tout reconstruire et lancer les 61 tests (environ 3 minutes) :
 
 ```bash
 pip install -r requirements-dev.txt
 (cd data-research && pytest -q)       # phase 1 : 12 tests
 (cd analytics && bash run_all.sh)     # phase 2 : recalcule variables, modèles et données de l'app, puis 14 tests
-(cd app && pytest -q)                 # phase 3 : 31 tests
+(cd app && pytest -q)                 # phase 3 : 35 tests
 ```
 
 ## Structure du code
@@ -41,7 +56,7 @@ Dans `app/`, les calculs (`metrics.py`) ne dépendent pas de Streamlit et sont t
 
 ![Pipeline](docs/schemas/1_pipeline.png)
 
-## Démarche
+## Méthodologie
 
 J'ai travaillé en trois temps, chaque étape ne lisant que la sortie validée de la précédente.
 
@@ -55,7 +70,7 @@ Le détail des choix, le guide d'utilisation, les résultats complets et la corr
 
 ## Exemple de lecture
 
-Au 25 novembre 2026, la volatilité sur 21 séances de Siemens Energy est de 78,6 % annualisés, soit le 95e percentile depuis la cotation et 3,6 fois celle du DAX. Elle a monté par rapport à son niveau sur six mois (55 %), et toutes les fenêtres jusqu'à 126 séances sont au-dessus de leur troisième quartile historique. Le bêta sur un an est de 1,86, mais le DAX n'explique qu'un tiers des variations quotidiennes : l'essentiel du risque est propre au titre. La perte possible sur une journée, au seuil de 99 %, est estimée à 11,6 %, et ce modèle de VaR a passé ses tests sur 2025-2026.
+Au 25 novembre 2026, la volatilité sur 21 séances de Siemens Energy est de 78,6 % annualisés, soit le 95e percentile depuis la cotation et 3,6 fois celle du DAX. Elle a monté par rapport à son niveau sur six mois (55 %), et toutes les fenêtres jusqu'à 126 séances sont au-dessus de leur troisième quartile historique. Le bêta sur un an est de 1,86, mais le DAX n'explique qu'un tiers des variations quotidiennes : l'essentiel du risque est propre au titre. La perte possible sur une journée, au seuil de 99 %, est estimée à 11,6 % ; sur 2025-2026, ce modèle de VaR n'est pas rejeté par les backtests (8 dépassements pour 4,8 attendus, p de Kupiec 0,19).
 
 ## Captures d'écran
 

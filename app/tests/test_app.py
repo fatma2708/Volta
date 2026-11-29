@@ -87,3 +87,26 @@ def test_every_tab_renders_for_every_sidebar_setting(benchmark, period, window):
         at.session_state["onglet"] = tab
         at.run()
         assert not at.exception, tab
+
+
+def test_rank_text_never_claims_more_than_all_sessions():
+    idx = pd.bdate_range("2024-01-01", periods=5)
+    assert M.rank_text(pd.Series([1, 2, 3, 4, 5.0], index=idx)) == "au plus haut de la période"
+    assert M.rank_text(pd.Series([1, 2, 5, 4, 3.0], index=idx)) == "plus haute que 50 % des séances"
+    assert "100 %" not in M.rank_text(pd.Series(np.r_[np.arange(999.0), 998.5], index=pd.bdate_range("2020-01-01", periods=1000)))
+
+
+def test_short_rank_label_fits_and_stays_below_100():
+    idx = pd.bdate_range("2024-01-01", periods=5)
+    assert M.rank_short(pd.Series([1, 2, 3, 4, 5.0], index=idx)) == "record de la période"
+    assert M.rank_short(pd.Series([1, 2, 5, 4, 3.0], index=idx)) == "> 50 % des séances"
+
+
+def test_trend_reference_never_compares_a_window_with_itself():
+    assert M.trend_reference(21) == ("vol_cc_126", "son niveau à 6 mois")
+    assert M.trend_reference(126)[0] == "vol_cc_252"
+
+
+def test_backtest_wording_is_a_statistical_verdict():
+    assert M.backtest_label({"p_pof": 0.19, "p_cc": 0.36}) == "non rejeté"
+    assert M.backtest_label({"p_pof": 0.03, "p_cc": 0.08}) == "rejeté"

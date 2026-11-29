@@ -26,6 +26,8 @@ header[data-testid="stHeader"] {{ background: transparent; }}
 .stTabs [aria-selected="true"] {{ color: {INK}; }}
 .stTabs [data-baseweb="tab-highlight"] {{ background-color: {BLUE}; }}
 
+.v-fresh {{ font-size: 12px; color: {INK_SOFT}; margin: -6px 0 12px 0; }}
+
 .v-brand {{ display:flex; align-items:center; gap:8px; }}
 .v-brand b {{ font-size:22px; letter-spacing:-0.4px; color:{INK}; }}
 .v-sub {{ color:{INK_SOFT}; font-size:13px; margin-top:2px; }}
@@ -96,7 +98,7 @@ def banner(text: str, tone: str) -> str:
     return f'<div class="v-banner {tone}" role="region" aria-label="Verdict">{esc(text)}</div>'
 
 
-def pill(ok: bool, yes: str = "validé", no: str = "rejeté") -> str:
+def pill(ok: bool, yes: str = "non rejeté", no: str = "rejeté") -> str:
     return f'<span class="v-pill {"ok" if ok else "ko"}">{yes if ok else no}</span>'
 
 

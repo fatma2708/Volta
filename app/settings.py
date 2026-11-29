@@ -12,6 +12,10 @@ PERIODS = {"1 an": 252, "3 ans": 756, "5 ans": 1260, "Tout": None}   # en séanc
 WINDOWS = {"21 j": 21, "63 j": 63, "126 j": 126}
 BETA_WINDOW = 252                                                     # bêta « 1 an »
 
+# Fraîcheur des données (affichée sous le titre)
+FRESHNESS_NOTE = ("Données Yahoo Finance auditées. Les séances provisoires, que le fournisseur peut encore réviser, sont "
+                  "exclues : celle du 26 nov. 2026, incomplète lors de la récupération du 27 nov., n'est pas utilisée.")
+
 # Seuils du verdict (percentile de la volatilité du jour dans la période choisie)
 EXTREME_PCT, HIGH_PCT, LOW_PCT = 0.95, 0.80, 0.20
 TREND_UP, TREND_DOWN = 1.10, 0.90                                     # vol. courte / vol. 126 j
