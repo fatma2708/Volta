@@ -5,7 +5,6 @@
 ![Tests](https://img.shields.io/badge/tests-61-brightgreen)
 ![Streamlit](https://img.shields.io/badge/app-Streamlit-red)
 
-Test technique pour Sanso Longchamp AM, novembre 2026. Fatma Ben Mlouka.
 
 Un dashboard web qui répond aux deux questions d'un gérant : comment la volatilité de Siemens Energy a évolué, et si son niveau actuel est inhabituel. Les données ont été auditées avant tout calcul, et les modèles de prévision ont été jugés sur une période qu'ils n'avaient jamais vue.
 
