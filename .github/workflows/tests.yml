@@ -6,8 +6,8 @@ jobs:
   tests:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
           cache: pip
@@ -22,5 +22,5 @@ jobs:
       - name: Phase 3, dashboard
         working-directory: app
         run: pytest -q
-      - name: Les sorties reconstruites sont identiques à celles du dépôt
-        run: git diff --stat --exit-code -- analytics/data app/data ':!analytics/data/manifest_features.json'
+      - name: Les sorties reconstruites correspondent à celles du dépôt
+        run: python analytics/scripts/check_reproduction.py

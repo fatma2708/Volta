@@ -22,7 +22,7 @@ def render(ctx: Context) -> None:
 
     left, right = st.columns([3, 2], gap="medium")
     with left, st.container(border=True):
-        st.markdown("### Backtest sur des données jamais vues (2025 → aujourd'hui)")
+        st.markdown("### Backtest sur des données jamais vues de 2025 à aujourd'hui")
         st.caption("Kupiec vérifie le nombre de dépassements, Christoffersen qu'ils ne se regroupent pas. "
                    "Un modèle est validé si le test de Kupiec et le test conjoint ont tous deux p > 0,05.")
         rows = [[Cell(VAR_MODEL_NAMES[b["model"]]), Cell(F.pct(b["level"], 0)),

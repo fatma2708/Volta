@@ -12,7 +12,7 @@ bash run_all.sh          # variables -> diagnostics -> évaluation -> export das
 | Dossier | Contenu |
 |---|---|
 | `src/volta/` | `config` (tous les paramètres), `data` (contrats, alignement, manifestes), `features` (variables point-in-time et cibles), `splits` (walk-forward purgé), `diagnostics`, `models` (EWMA, HAR, GARCH-t, GJR-GARCH-t, Ridge, LightGBM, calibrage), `evaluation` (QLIKE, Diebold-Mariano, Kupiec, Christoffersen) |
-| `scripts/` | `build_features.py`, `run_diagnostics.py`, `run_forecast_eval.py`, `export_dashboard_data.py` (écrit `../app/data/`) |
+| `scripts/` | `build_features.py`, `run_diagnostics.py`, `run_forecast_eval.py`, `export_dashboard_data.py` (écrit `../app/data/`), `check_reproduction.py` (compare les sorties reconstruites à celles du dépôt) |
 | `data/` | `features.parquet/.csv`, `feature_dictionary.json`, `test_predictions.parquet`, `manifest_features.json` |
 | `reports/` | `diagnostics.json`, `forecast_metrics.csv`, `diebold_mariano_test.csv`, `var_backtest_test.csv`, `lightgbm_selection_dev.csv`, `variance_calibration_factors.csv`, `feature_importance_lightgbm.csv`, `experiment_log.jsonl`, `manifest_eval.json`, `figures/` |
 | `docs/` | `methodology_phase2.md` (pratiques, diagnostics, résultats, décisions), `data_card.md`, `model_card.md` |

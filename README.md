@@ -35,7 +35,7 @@ pip install -r requirements-dev.txt
 | `data-research/` | Phase 1. Comparaison des sources, téléchargement traçable, audit de qualité, données validées |
 | `analytics/` | Phase 2. Variables sans regard vers le futur, diagnostics, évaluation des modèles de prévision et de VaR |
 | `app/` | Phase 3. Le dashboard Streamlit, qui ne fait que lire les fichiers produits par la phase 2 |
-| `docs/` | Guide détaillé, schémas d'architecture, capture d'écran |
+| `docs/` | Guide détaillé, schémas d'architecture, captures d'écran (et le script qui les produit) |
 
 Dans `app/`, les calculs (`metrics.py`) ne dépendent pas de Streamlit et sont testés seuls. Les graphiques sont dans `charts.py`, la mise en forme française dans `formatting.py`, et chaque onglet a son module dans `sections/`.
 
@@ -56,6 +56,25 @@ Le détail des choix, le guide d'utilisation, les résultats complets et la corr
 ## Exemple de lecture
 
 Au 25 novembre 2026, la volatilité sur 21 séances de Siemens Energy est de 78,6 % annualisés, soit le 95e percentile depuis la cotation et 3,6 fois celle du DAX. Elle a monté par rapport à son niveau sur six mois (55 %), et toutes les fenêtres jusqu'à 126 séances sont au-dessus de leur troisième quartile historique. Le bêta sur un an est de 1,86, mais le DAX n'explique qu'un tiers des variations quotidiennes : l'essentiel du risque est propre au titre. La perte possible sur une journée, au seuil de 99 %, est estimée à 11,6 %, et ce modèle de VaR a passé ses tests sur 2025-2026.
+
+## Captures d'écran
+
+Prises sur l'application lancée en local, avec les réglages par défaut (DAX rendement total, tout l'historique, fenêtre de 21 séances). Cliquer sur une image l'ouvre en taille réelle.
+
+<table>
+<tr>
+<td width="50%"><a href="docs/captures/1_historique.png"><img src="docs/captures/1_historique.png" alt="Onglet Historique"></a><br><b>Historique</b> : volatilité face au DAX, événements annotés, baisse depuis le plus haut, jours de choc</td>
+<td width="50%"><a href="docs/captures/2_est_ce_anormal.png"><img src="docs/captures/2_est_ce_anormal.png" alt="Onglet Est-ce anormal ?"></a><br><b>Est-ce anormal ?</b> : distribution, cône de volatilité, percentile au jour le jour</td>
+</tr>
+<tr>
+<td><a href="docs/captures/3_comparaison_dax.png"><img src="docs/captures/3_comparaison_dax.png" alt="Onglet Comparaison DAX"></a><br><b>Comparaison DAX</b> : bêta, corrélation, volatilité relative</td>
+<td><a href="docs/captures/4_risque_extreme.png"><img src="docs/captures/4_risque_extreme.png" alt="Onglet Risque extrême"></a><br><b>Risque extrême</b> : VaR à 99 % et ses backtests</td>
+</tr>
+<tr>
+<td><a href="docs/captures/5_previsions.png"><img src="docs/captures/5_previsions.png" alt="Onglet Prévisions"></a><br><b>Prévisions</b> : trajectoire GJR-GARCH, EWMA, comparaison des modèles</td>
+<td><a href="docs/captures/7_reglages_1an_63j.png"><img src="docs/captures/7_reglages_1an_63j.png" alt="Autres réglages"></a><br><b>Autres réglages</b> : DAX prix, 1 an, fenêtre de 63 séances ; le verdict passe à « extrême »</td>
+</tr>
+</table>
 
 ## Limites
 

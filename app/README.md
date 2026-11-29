@@ -8,6 +8,10 @@ streamlit run streamlit_app.py      # http://localhost:8501
 pytest -q                           # 31 tests (environ 20 s)
 ```
 
+![Onglet Historique](../docs/captures/1_historique.png)
+
+Les captures de tous les onglets sont dans [`../docs/guide.md`](../docs/guide.md#captures-de-chaque-onglet).
+
 ## Principe
 
 L'application **ne calcule aucun modèle** : elle lit deux fichiers produits par `analytics/scripts/export_dashboard_data.py`.

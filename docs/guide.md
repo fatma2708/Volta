@@ -44,6 +44,38 @@ Les six indicateurs : volatilité réalisée, percentile, z-score, volatilité r
 
 Chaque titre de graphique énonce ce qu'il montre. Les graphiques temporels ont des boutons 1A, 3A, 5A et Max ; le survol donne les valeurs exactes.
 
+### Captures de chaque onglet
+
+Réglages par défaut : DAX rendement total, tout l'historique, fenêtre de 21 séances.
+
+**Historique**
+
+![Onglet Historique](captures/1_historique.png)
+
+**Est-ce anormal ?**
+
+![Onglet Est-ce anormal ?](captures/2_est_ce_anormal.png)
+
+**Comparaison DAX**
+
+![Onglet Comparaison DAX](captures/3_comparaison_dax.png)
+
+**Risque extrême**
+
+![Onglet Risque extrême](captures/4_risque_extreme.png)
+
+**Prévisions**
+
+![Onglet Prévisions](captures/5_previsions.png)
+
+**Méthodologie et données**
+
+![Onglet Méthodologie et données](captures/6_methodologie.png)
+
+**Avec d'autres réglages** (DAX prix, 1 an, fenêtre de 63 séances) : sur un an seulement, la volatilité du jour est la plus haute de la période, et le verdict passe à « extrême ».
+
+![Autres réglages](captures/7_reglages_1an_63j.png)
+
 ## 2. Architecture
 
 ![Pipeline de bout en bout](schemas/1_pipeline.png)
@@ -127,7 +159,7 @@ Perte QLIKE, plus basse est meilleure.
 | Modélisation | 14 | Contrats de données, absence de fuite (on brouille le futur, rien ne doit changer dans le passé), purge, estimateurs qui retrouvent une volatilité simulée de 30 %, modèles insensibles aux données postérieures à leur estimation, valeurs de référence de QLIKE, Kupiec et Christoffersen |
 | Dashboard | 31 | Mise en forme, percentile, régime, bêta, cône, jours de choc calculés avec la seule volatilité de la veille, verdict de backtest, et chacun des six onglets pour chacune des 24 combinaisons de réglages |
 
-Les versions des bibliothèques sont figées, les empreintes SHA-256 des entrées et sorties sont consignées à chaque étape, et une reconstruction complète redonne des données, rapports et figures identiques à l'octet (seul l'horodatage des manifestes change). Le fichier `.github/workflows/tests.yml` relance l'ensemble à chaque push et vérifie cette identité.
+Les versions des bibliothèques sont figées et les empreintes SHA-256 des entrées et sorties sont consignées à chaque étape. Sur une même machine, une reconstruction complète redonne des données, rapports et figures identiques à l'octet (seul l'horodatage des manifestes change). D'une machine à l'autre, les optimiseurs numériques peuvent différer dans les derniers chiffres : le workflow `.github/workflows/tests.yml` relance donc tout à chaque push, puis `analytics/scripts/check_reproduction.py` vérifie que chaque valeur reconstruite correspond à celle du dépôt à 10⁻⁶ près en relatif.
 
 ## 6. Performances
 
