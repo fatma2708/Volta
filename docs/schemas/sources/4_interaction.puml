@@ -1,0 +1,25 @@
+@startuml
+title Ce qui se passe quand le gérant change un réglage
+actor "Gérant" as G
+participant "Barre latérale" as UI
+participant "streamlit_app.py" as APP
+database "app/data/" as DATA
+participant "context_for" as C
+participant "onglet ouvert" as S
+autonumber
+G -> UI : choisit benchmark, période, fenêtre
+UI -> APP : Streamlit relance le script
+activate APP
+opt cache vide
+APP -> DATA : load_data() (une seule fois)
+DATA --> APP : daily.parquet + snapshot.json
+end
+APP -> C : réglages choisis
+activate C
+C --> APP : Context, calculé une fois par combinaison
+deactivate C
+APP --> G : bandeau + 6 indicateurs
+APP -> S : render(ctx)
+S --> G : graphiques (en cache) et tableaux
+deactivate APP
+@enduml

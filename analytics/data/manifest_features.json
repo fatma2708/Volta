@@ -1,0 +1,76 @@
+{
+  "created_at_utc": "2026-11-29T15:18:25+00:00",
+  "config": {
+    "seed": 42,
+    "trading_days": 252,
+    "vol_windows": [
+      5,
+      10,
+      21,
+      63,
+      126,
+      252
+    ],
+    "beta_windows": [
+      63,
+      126,
+      252
+    ],
+    "ewma_lambda": 0.94,
+    "percentile_min_history": 252,
+    "var_levels": [
+      0.95,
+      0.99
+    ],
+    "var_window": 250,
+    "volume_window": 60,
+    "horizons": [
+      5,
+      21
+    ],
+    "test_start": "2025-01-01",
+    "refit_every": 21,
+    "cv_folds": 4,
+    "min_train_sessions": 252,
+    "instruments": {
+      "asset": "siemens_energy",
+      "bench_tr": "dax",
+      "bench_pr": "dax_price"
+    }
+  },
+  "inputs": {
+    "siemens_energy": {
+      "path": "data-research/validated/siemens_energy_validated.parquet",
+      "sha256": "dc5e9e890ada46d0f496fd3eb581fea70334e9811c09dc1a610dadf0c8a8b3ea"
+    },
+    "dax": {
+      "path": "data-research/validated/dax_validated.parquet",
+      "sha256": "71680a100c334f01d907742610fb893856105b22c30514da4700e787bc83ff4b"
+    },
+    "dax_price": {
+      "path": "data-research/validated/dax_price_validated.parquet",
+      "sha256": "c8a8d123da52479b15d4f5b9944542b5f978a69c58fc6ea4664cef3a440df495"
+    }
+  },
+  "outputs": {
+    "features.parquet": "edfd2933850220e12f4f53eed38bdb70500f7ad441ca224e45ff6abdc2c8e64c"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "pandas": "3.0.5",
+    "numpy": "2.5.3",
+    "pandera": "0.36.0",
+    "statsmodels": "0.15.0",
+    "arch": "9.0.0",
+    "scikit-learn": "1.9.1",
+    "lightgbm": "4.7.0"
+  },
+  "rows": 1570,
+  "n_features": 60,
+  "split_counts": {
+    "dev": 1065,
+    "test": 484,
+    "purged": 21
+  },
+  "first_complete_row": "2021-10-25"
+}

@@ -1,0 +1,17 @@
+{
+  "provider": "Yahoo Finance (unofficial chart API v8)",
+  "endpoint": "https://query2.finance.yahoo.com/v8/finance/chart/{symbol}",
+  "symbol": "^GDAXI",
+  "params": {
+    "period1": "1420070400",
+    "period2": "9999999999",
+    "interval": "1d",
+    "events": "div,split",
+    "includeAdjustedClose": "true"
+  },
+  "http_status": 200,
+  "retrieved_at_utc": "2026-11-27T07:36:33.621Z",
+  "sha256": "800477e4925acd86f90b50614373ae343c5f365bdd1d105f8c79db6fa67d4edb",
+  "bytes": 297871,
+  "note": "retrieved in the user's Chrome session (Claude in Chrome), transferred via secret gist"
+}

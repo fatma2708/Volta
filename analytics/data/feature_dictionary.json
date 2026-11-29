@@ -1,0 +1,330 @@
+{
+  "ret_1d": {
+    "description": "log return of adj_close, session t",
+    "first_available": "2020-09-30",
+    "missing": 1
+  },
+  "abs_ret_1d": {
+    "description": "|log return| session t",
+    "first_available": "2020-09-30",
+    "missing": 1
+  },
+  "ret_5d": {
+    "description": "sum of log returns t-4..t (momentum)",
+    "first_available": "2020-10-06",
+    "missing": 5
+  },
+  "ret_21d": {
+    "description": "sum of log returns t-20..t (momentum)",
+    "first_available": "2020-10-28",
+    "missing": 21
+  },
+  "overnight_ret": {
+    "description": "log(open_t / close_t-1), adjusted",
+    "first_available": "2020-09-30",
+    "missing": 1
+  },
+  "vol_cc_5": {
+    "description": "close-to-close vol, 5 sessions, annualised",
+    "first_available": "2020-10-06",
+    "missing": 5
+  },
+  "vol_park_5": {
+    "description": "Parkinson range vol, 5 sessions (misses overnight gaps)",
+    "first_available": "2020-10-05",
+    "missing": 4
+  },
+  "vol_gk_5": {
+    "description": "Garman-Klass vol, 5 sessions (misses overnight gaps)",
+    "first_available": "2020-10-05",
+    "missing": 4
+  },
+  "vol_yz_5": {
+    "description": "Yang-Zhang vol, 5 sessions (includes overnight)",
+    "first_available": "2020-10-06",
+    "missing": 5
+  },
+  "vol_cc_10": {
+    "description": "close-to-close vol, 10 sessions, annualised",
+    "first_available": "2020-10-13",
+    "missing": 10
+  },
+  "vol_park_10": {
+    "description": "Parkinson range vol, 10 sessions (misses overnight gaps)",
+    "first_available": "2020-10-12",
+    "missing": 9
+  },
+  "vol_gk_10": {
+    "description": "Garman-Klass vol, 10 sessions (misses overnight gaps)",
+    "first_available": "2020-10-12",
+    "missing": 9
+  },
+  "vol_yz_10": {
+    "description": "Yang-Zhang vol, 10 sessions (includes overnight)",
+    "first_available": "2020-10-13",
+    "missing": 10
+  },
+  "vol_cc_21": {
+    "description": "close-to-close vol, 21 sessions, annualised",
+    "first_available": "2020-10-28",
+    "missing": 21
+  },
+  "vol_park_21": {
+    "description": "Parkinson range vol, 21 sessions (misses overnight gaps)",
+    "first_available": "2020-10-27",
+    "missing": 20
+  },
+  "vol_gk_21": {
+    "description": "Garman-Klass vol, 21 sessions (misses overnight gaps)",
+    "first_available": "2020-10-27",
+    "missing": 20
+  },
+  "vol_yz_21": {
+    "description": "Yang-Zhang vol, 21 sessions (includes overnight)",
+    "first_available": "2020-10-28",
+    "missing": 21
+  },
+  "vol_cc_63": {
+    "description": "close-to-close vol, 63 sessions, annualised",
+    "first_available": "2020-12-29",
+    "missing": 63
+  },
+  "vol_park_63": {
+    "description": "Parkinson range vol, 63 sessions (misses overnight gaps)",
+    "first_available": "2020-12-28",
+    "missing": 62
+  },
+  "vol_gk_63": {
+    "description": "Garman-Klass vol, 63 sessions (misses overnight gaps)",
+    "first_available": "2020-12-28",
+    "missing": 62
+  },
+  "vol_yz_63": {
+    "description": "Yang-Zhang vol, 63 sessions (includes overnight)",
+    "first_available": "2020-12-29",
+    "missing": 63
+  },
+  "vol_cc_126": {
+    "description": "close-to-close vol, 126 sessions, annualised",
+    "first_available": "2021-03-30",
+    "missing": 126
+  },
+  "vol_park_126": {
+    "description": "Parkinson range vol, 126 sessions (misses overnight gaps)",
+    "first_available": "2021-03-29",
+    "missing": 125
+  },
+  "vol_gk_126": {
+    "description": "Garman-Klass vol, 126 sessions (misses overnight gaps)",
+    "first_available": "2021-03-29",
+    "missing": 125
+  },
+  "vol_yz_126": {
+    "description": "Yang-Zhang vol, 126 sessions (includes overnight)",
+    "first_available": "2021-03-30",
+    "missing": 126
+  },
+  "vol_cc_252": {
+    "description": "close-to-close vol, 252 sessions, annualised",
+    "first_available": "2021-09-27",
+    "missing": 252
+  },
+  "vol_park_252": {
+    "description": "Parkinson range vol, 252 sessions (misses overnight gaps)",
+    "first_available": "2021-09-24",
+    "missing": 251
+  },
+  "vol_gk_252": {
+    "description": "Garman-Klass vol, 252 sessions (misses overnight gaps)",
+    "first_available": "2021-09-24",
+    "missing": 251
+  },
+  "vol_yz_252": {
+    "description": "Yang-Zhang vol, 252 sessions (includes overnight)",
+    "first_available": "2021-09-27",
+    "missing": 252
+  },
+  "vol_ewma": {
+    "description": "EWMA vol (lambda=0.94), forecast for t+1",
+    "first_available": "2020-10-29",
+    "missing": 22
+  },
+  "har_d": {
+    "description": "HAR daily: log GK vol of session t",
+    "first_available": "2020-09-29",
+    "missing": 0
+  },
+  "har_w": {
+    "description": "HAR weekly: log GK vol over t-4..t",
+    "first_available": "2020-10-05",
+    "missing": 4
+  },
+  "har_m": {
+    "description": "HAR monthly: log GK vol over t-20..t",
+    "first_available": "2020-10-27",
+    "missing": 20
+  },
+  "vol21_pctile": {
+    "description": "percentile of vol_cc_21 among all values up to t (min 252)",
+    "first_available": "2021-10-25",
+    "missing": 272
+  },
+  "vol21_z": {
+    "description": "z-score of vol_cc_21 vs expanding mean/std",
+    "first_available": "2021-10-25",
+    "missing": 272
+  },
+  "term_21_126": {
+    "description": "log(vol21/vol126): >0 = short-term stress",
+    "first_available": "2021-03-30",
+    "missing": 126
+  },
+  "jump_ratio_21": {
+    "description": "max |r| over 21 sessions / median EWMA daily sigma (jump intensity)",
+    "first_available": "2020-11-27",
+    "missing": 43
+  },
+  "overnight_share_21": {
+    "description": "share of squared return coming from overnight gaps, 21 sessions",
+    "first_available": "2020-10-28",
+    "missing": 21
+  },
+  "bench_vol_cc_21": {
+    "description": "DAX (TR) close-to-close vol, 21 sessions",
+    "first_available": "2020-10-28",
+    "missing": 21
+  },
+  "bench_vol_cc_63": {
+    "description": "DAX (TR) close-to-close vol, 63 sessions",
+    "first_available": "2020-12-29",
+    "missing": 63
+  },
+  "bench_vol_park_21": {
+    "description": "DAX K Parkinson vol, 21 sessions",
+    "first_available": "2020-10-27",
+    "missing": 20
+  },
+  "rel_vol_21": {
+    "description": "vol_cc_21 / DAX vol_cc_21",
+    "first_available": "2020-10-28",
+    "missing": 21
+  },
+  "beta_63": {
+    "description": "OLS beta vs DAX TR, 63 sessions",
+    "first_available": "2020-12-29",
+    "missing": 63
+  },
+  "corr_63": {
+    "description": "correlation vs DAX TR, 63 sessions",
+    "first_available": "2020-12-29",
+    "missing": 63
+  },
+  "beta_126": {
+    "description": "OLS beta vs DAX TR, 126 sessions",
+    "first_available": "2021-03-30",
+    "missing": 126
+  },
+  "corr_126": {
+    "description": "correlation vs DAX TR, 126 sessions",
+    "first_available": "2021-03-30",
+    "missing": 126
+  },
+  "beta_252": {
+    "description": "OLS beta vs DAX TR, 252 sessions",
+    "first_available": "2021-09-27",
+    "missing": 252
+  },
+  "corr_252": {
+    "description": "correlation vs DAX TR, 252 sessions",
+    "first_available": "2021-09-27",
+    "missing": 252
+  },
+  "idio_vol_63": {
+    "description": "residual vol after beta_63, 63 sessions",
+    "first_available": "2021-03-29",
+    "missing": 125
+  },
+  "drawdown_tr": {
+    "description": "total-return drawdown from running peak",
+    "first_available": "2020-09-29",
+    "missing": 0
+  },
+  "drawdown_price": {
+    "description": "price drawdown from running peak",
+    "first_available": "2020-09-29",
+    "missing": 0
+  },
+  "var_hist_95": {
+    "description": "historical 95% 1-day VaR, last 250 returns",
+    "first_available": "2021-09-23",
+    "missing": 250
+  },
+  "es_hist_95": {
+    "description": "historical 95% 1-day ES, last 250 returns",
+    "first_available": "2021-09-23",
+    "missing": 250
+  },
+  "var_fhs_95": {
+    "description": "filtered-HS (EWMA) 95% 1-day VaR",
+    "first_available": "2021-10-25",
+    "missing": 272
+  },
+  "var_hist_99": {
+    "description": "historical 99% 1-day VaR, last 250 returns",
+    "first_available": "2021-09-23",
+    "missing": 250
+  },
+  "es_hist_99": {
+    "description": "historical 99% 1-day ES, last 250 returns",
+    "first_available": "2021-09-23",
+    "missing": 250
+  },
+  "var_fhs_99": {
+    "description": "filtered-HS (EWMA) 99% 1-day VaR",
+    "first_available": "2021-10-25",
+    "missing": 272
+  },
+  "log_volume": {
+    "description": "log shares traded",
+    "first_available": "2020-09-29",
+    "missing": 0
+  },
+  "volume_z": {
+    "description": "log volume vs trailing 60-session median/MAD (past only)",
+    "first_available": "2020-11-10",
+    "missing": 30
+  },
+  "is_exdate": {
+    "description": "dividend ex-date (known in advance)",
+    "first_available": "2020-09-29",
+    "missing": 0
+  },
+  "y_var_5": {
+    "description": "target (forward-looking, never a feature)",
+    "missing": 5
+  },
+  "y_logvol_5": {
+    "description": "target (forward-looking, never a feature)",
+    "missing": 5
+  },
+  "y_known_at_5": {
+    "description": "target (forward-looking, never a feature)",
+    "missing": 5
+  },
+  "y_var_21": {
+    "description": "target (forward-looking, never a feature)",
+    "missing": 21
+  },
+  "y_logvol_21": {
+    "description": "target (forward-looking, never a feature)",
+    "missing": 21
+  },
+  "y_known_at_21": {
+    "description": "target (forward-looking, never a feature)",
+    "missing": 21
+  },
+  "y_ret_next": {
+    "description": "target (forward-looking, never a feature)",
+    "missing": 1
+  }
+}

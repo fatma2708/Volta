@@ -1,0 +1,1 @@
+Aucun fichier récupéré : Alpha Vantage et Financial Modeling Prep exigent une clé d'API (aucun compte créé) ; l'historique de Deutsche Börse est sous licence payante. Voir `research/source_comparison.md`.

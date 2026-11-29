@@ -1,0 +1,235 @@
+{
+  "development_period": {
+    "n_returns": 1085,
+    "period": [
+      "2020-09-30",
+      "2024-12-30"
+    ],
+    "stationarity": {
+      "log_price": {
+        "adf_stat": -0.443188547272412,
+        "adf_p": 0.9026342839074605,
+        "kpss_stat": 0.8981644591545102,
+        "kpss_p": 0.01,
+        "verdict": "non-stationary"
+      },
+      "log_return": {
+        "adf_stat": -24.48396802729088,
+        "adf_p": 0.0,
+        "kpss_stat": 0.38782768075226487,
+        "kpss_p": 0.08240186174471342,
+        "verdict": "stationary"
+      },
+      "log_vol_gk_21": {
+        "adf_stat": -3.1703410117433113,
+        "adf_p": 0.021766934936255086,
+        "kpss_stat": 0.6798357428687232,
+        "kpss_p": 0.015378568830116074,
+        "verdict": "ambiguous"
+      }
+    },
+    "ljung_box": {
+      "returns": {
+        "lag_5_p": 0.23108468706365748,
+        "lag_10_p": 0.12261258335431408,
+        "lag_21_p": 0.3333162063206227
+      },
+      "squared_returns": {
+        "lag_5_p": 0.9612265979101329,
+        "lag_10_p": 0.9996216648087971,
+        "lag_21_p": 0.9999999962537602
+      },
+      "abs_returns": {
+        "lag_5_p": 0.0009460325034904301,
+        "lag_10_p": 0.012175475972460244,
+        "lag_21_p": 0.17303612941498894
+      }
+    },
+    "arch_lm_5": {
+      "lm_stat": 1.0004347656489987,
+      "p": 0.9625306987718891
+    },
+    "robust_clustering_checks": {
+      "note": "squared-return tests are dominated by two jump days (-37 %, -35 %); robust versions below",
+      "ljung_box_abs_returns": {
+        "lag_5_p": 0.0009460325034904301,
+        "lag_10_p": 0.012175475972460244,
+        "lag_21_p": 0.17303612941498894
+      },
+      "ljung_box_winsorised_squared": {
+        "lag_5_p": 4.301289401637381e-09,
+        "lag_10_p": 2.2570035440212654e-07,
+        "lag_21_p": 2.7368058731031665e-05
+      },
+      "arch_lm_5_winsorised": {
+        "lm_stat": 37.31186690397695,
+        "p": 5.186209886441917e-07
+      },
+      "ljung_box_log_squared": {
+        "lag_5_p": 0.11671564588619039,
+        "lag_10_p": 0.2951600150542063,
+        "lag_21_p": 0.036334156467673184
+      }
+    },
+    "distribution": {
+      "skew": -4.787426888854499,
+      "excess_kurtosis": 68.28445388009571,
+      "jarque_bera_p": 0.0,
+      "student_t_dof_fitted": 3.828057217806961,
+      "hill_alpha_left": 2.252257069121207,
+      "hill_alpha_right": 3.107818908941667
+    },
+    "vol_persistence_acf_log_vol": {
+      "lag_1": 0.9818366753632897,
+      "lag_5": 0.8631365654216481,
+      "lag_21": 0.28605335378615626,
+      "lag_63": 0.12124863515873756
+    },
+    "leverage_effect_corr_r_t_vs_abs_r_t+1": -0.059750338205449005,
+    "corr_with_dax": 0.3933238059455734
+  },
+  "full_sample_descriptive_only": {
+    "n_returns": 1569,
+    "period": [
+      "2020-09-30",
+      "2026-11-25"
+    ],
+    "stationarity": {
+      "log_price": {
+        "adf_stat": -0.026459642512378482,
+        "adf_p": 0.9562884204019745,
+        "kpss_stat": 4.02811732084665,
+        "kpss_p": 0.01,
+        "verdict": "non-stationary"
+      },
+      "log_return": {
+        "adf_stat": -31.056333950847687,
+        "adf_p": 0.0,
+        "kpss_stat": 0.36347682305731915,
+        "kpss_p": 0.09289792109598312,
+        "verdict": "stationary"
+      },
+      "log_vol_gk_21": {
+        "adf_stat": -3.6506192271083013,
+        "adf_p": 0.004863858965740421,
+        "kpss_stat": 0.9793460579144063,
+        "kpss_p": 0.01,
+        "verdict": "ambiguous"
+      }
+    },
+    "ljung_box": {
+      "returns": {
+        "lag_5_p": 0.004089395885939474,
+        "lag_10_p": 0.009443169021816729,
+        "lag_21_p": 0.06141299780507721
+      },
+      "squared_returns": {
+        "lag_5_p": 0.864171247648484,
+        "lag_10_p": 0.9951750882544357,
+        "lag_21_p": 0.9999996584256408
+      },
+      "abs_returns": {
+        "lag_5_p": 2.4486974005878636e-10,
+        "lag_10_p": 4.498783671295214e-09,
+        "lag_21_p": 1.9771700878912264e-06
+      }
+    },
+    "arch_lm_5": {
+      "lm_stat": 1.845261167181206,
+      "p": 0.8701149262534942
+    },
+    "robust_clustering_checks": {
+      "note": "squared-return tests are dominated by two jump days (-37 %, -35 %); robust versions below",
+      "ljung_box_abs_returns": {
+        "lag_5_p": 2.4486974005878636e-10,
+        "lag_10_p": 4.498783671295214e-09,
+        "lag_21_p": 1.9771700878912264e-06
+      },
+      "ljung_box_winsorised_squared": {
+        "lag_5_p": 4.495881302402416e-23,
+        "lag_10_p": 6.539039110667214e-24,
+        "lag_21_p": 3.351521551895396e-23
+      },
+      "arch_lm_5_winsorised": {
+        "lm_stat": 79.38941179137791,
+        "p": 1.1260988045562398e-15
+      },
+      "ljung_box_log_squared": {
+        "lag_5_p": 0.00016197551618745855,
+        "lag_10_p": 0.0003665025819944291,
+        "lag_21_p": 0.0036237685328634438
+      }
+    },
+    "distribution": {
+      "skew": -3.355750492439045,
+      "excess_kurtosis": 45.39906867879741,
+      "jarque_bera_p": 0.0,
+      "student_t_dof_fitted": 4.080233961161648,
+      "hill_alpha_left": 2.7452847971647962,
+      "hill_alpha_right": 3.429479785372924
+    },
+    "vol_persistence_acf_log_vol": {
+      "lag_1": 0.9829355995815136,
+      "lag_5": 0.8787657412703266,
+      "lag_21": 0.3635618176248957,
+      "lag_63": 0.11827342093412599
+    },
+    "leverage_effect_corr_r_t_vs_abs_r_t+1": -0.07833419171761098,
+    "corr_with_dax": 0.4497614527446229
+  },
+  "feature_redundancy": {
+    "pairs_abs_corr_gt_0.95": 14,
+    "examples": [
+      [
+        "drawdown_tr",
+        "drawdown_price",
+        0.9999803032195501
+      ],
+      [
+        "vol_park_252",
+        "vol_gk_252",
+        0.9950294415211762
+      ],
+      [
+        "vol_park_126",
+        "vol_gk_126",
+        0.9944994432339123
+      ],
+      [
+        "vol_park_63",
+        "vol_gk_63",
+        0.9917087375464643
+      ],
+      [
+        "vol_park_21",
+        "vol_gk_21",
+        0.988321134571084
+      ],
+      [
+        "vol_park_10",
+        "vol_gk_10",
+        0.9845332696125316
+      ],
+      [
+        "vol_ewma",
+        "var_fhs_95",
+        0.9823669033765358
+      ],
+      [
+        "vol_cc_63",
+        "idio_vol_63",
+        0.9812118012759709
+      ],
+      [
+        "vol_cc_252",
+        "vol_yz_252",
+        0.9801679505638358
+      ],
+      [
+        "vol_park_5",
+        "vol_gk_5",
+        0.9796803569154484
+      ]
+    ]
+  }
+}

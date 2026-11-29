@@ -1,0 +1,148 @@
+slug,date,check,value,detail,suggested_label,evidence,final_verdict,verdict_source
+dax,2015-08-24,extreme_return,-0.04702346382840872,log=-0.0482 z_robust=-5.6 z_cond=-2.9,,,not investigated (benchmark index flag),
+dax,2015-08-24,overnight_gap,-0.031487912513383454,open=9805.72 prev_close=10124.52 z_gap=-6.8,,,not investigated (benchmark index flag),
+dax,2015-08-25,extreme_return,0.04971689694592807,log=0.0485 z_robust=5.5 z_cond=2.4,,,not investigated (benchmark index flag),
+dax,2016-01-04,extreme_return,-0.04277851365678709,log=-0.0437 z_robust=-5.1 z_cond=-2.8,,,not investigated (benchmark index flag),
+dax,2016-06-24,extreme_return,-0.0682332020087687,log=-0.0707 z_robust=-8.2 z_cond=-5.1,,,not investigated (benchmark index flag),
+dax,2016-06-24,overnight_gap,-0.09938646957257602,open=9237.62 prev_close=10257.03 z_gap=-22.1,,,not investigated (benchmark index flag),
+dax,2016-11-09,overnight_gap,-0.02866064001099,open=10181.89 prev_close=10482.32 z_gap=-6.2,,,not investigated (benchmark index flag),
+dax,2017-04-24,extreme_return,0.03373097388320767,log=0.0332 z_robust=3.7 z_cond=6.5,,,not investigated (benchmark index flag),
+dax,2018-02-06,overnight_gap,-0.03583293464664794,open=12232.86 prev_close=12687.49 z_gap=-7.8,,,not investigated (benchmark index flag),
+dax,2020-02-24,extreme_return,-0.04006751437662981,log=-0.0409 z_robust=-4.8 z_cond=-4.7,,,not investigated (benchmark index flag),
+dax,2020-02-28,overnight_gap,-0.03845494547789108,open=11891.87 prev_close=12367.46 z_gap=-8.3,,,not investigated (benchmark index flag),
+dax,2020-03-09,extreme_return,-0.07943686768261993,log=-0.0828 z_robust=-9.6 z_cond=-4.6,,,not investigated (benchmark index flag),
+dax,2020-03-09,overnight_gap,-0.07379999948015359,open=10690.08 prev_close=11541.87 z_gap=-16.2,,,not investigated (benchmark index flag),
+dax,2020-03-12,extreme_return,-0.12238616376783285,log=-0.1305 z_robust=-15.1 z_cond=-5.2,,,not investigated (benchmark index flag),
+dax,2020-03-12,overnight_gap,-0.055053895703288225,open=9863.99 prev_close=10438.68 z_gap=-12.0,,,not investigated (benchmark index flag),
+dax,2020-03-13,overnight_gap,0.03489198384915415,open=9480.78 prev_close=9161.13 z_gap=7.1,,,not investigated (benchmark index flag),
+dax,2020-03-16,extreme_return,-0.05305738251834902,log=-0.0545 z_robust=-6.4 z_cond=-1.4,,,not investigated (benchmark index flag),
+dax,2020-03-16,overnight_gap,-0.054548920719924454,open=8728.48 prev_close=9232.08 z_gap=-11.9,,,not investigated (benchmark index flag),
+dax,2020-03-17,overnight_gap,0.04563127341359485,open=9141.17 prev_close=8742.25 z_gap=9.3,,,not investigated (benchmark index flag),
+dax,2020-03-18,extreme_return,-0.05564206687474149,log=-0.0573 z_robust=-6.7 z_cond=-1.5,,,not investigated (benchmark index flag),
+dax,2020-03-18,overnight_gap,-0.036441028738911085,open=8613.35 prev_close=8939.1 z_gap=-7.9,,,not investigated (benchmark index flag),
+dax,2020-03-20,overnight_gap,0.05459193094886072,open=9080.49 prev_close=8610.43 z_gap=11.1,,,not investigated (benchmark index flag),
+dax,2020-03-23,overnight_gap,-0.04397157560519438,open=8536.33 prev_close=8928.95 z_gap=-9.5,,,not investigated (benchmark index flag),
+dax,2020-03-24,extreme_return,0.10975901340212668,log=0.1041 z_robust=11.9 z_cond=2.7,,,not investigated (benchmark index flag),
+dax,2020-03-24,overnight_gap,0.057304816871921904,open=9242.06 prev_close=8741.15 z_gap=11.6,,,not investigated (benchmark index flag),
+dax,2020-03-25,overnight_gap,0.02956527296849587,open=9987.37 prev_close=9700.57 z_gap=6.0,,,not investigated (benchmark index flag),
+dax,2020-04-01,overnight_gap,-0.03272697627981125,open=9610.67 prev_close=9935.84 z_gap=-7.1,,,not investigated (benchmark index flag),
+dax,2020-04-06,extreme_return,0.057675127574988716,log=0.0561 z_robust=6.4 z_cond=1.5,,,not investigated (benchmark index flag),
+dax,2020-04-06,overnight_gap,0.03813445002346261,open=9889.03 prev_close=9525.77 z_gap=7.8,,,not investigated (benchmark index flag),
+dax,2020-04-07,overnight_gap,0.038603815121730056,open=10464.11 prev_close=10075.17 z_gap=7.9,,,not investigated (benchmark index flag),
+dax,2020-04-17,overnight_gap,0.02968585279482472,open=10607.35 prev_close=10301.54 z_gap=6.0,,,not investigated (benchmark index flag),
+dax,2020-05-04,overnight_gap,-0.029303125494860693,open=10543.36 prev_close=10861.64 z_gap=-6.3,,,not investigated (benchmark index flag),
+dax,2020-05-18,extreme_return,0.05673104211398394,log=0.0552 z_robust=6.3 z_cond=2.2,,,not investigated (benchmark index flag),
+dax,2020-06-11,extreme_return,-0.04468179177281051,log=-0.0457 z_robust=-5.3 z_cond=-2.0,,,not investigated (benchmark index flag),
+dax,2020-09-21,extreme_return,-0.04374802249118459,log=-0.0447 z_robust=-5.2 z_cond=-4.0,,,not investigated (benchmark index flag),
+dax,2020-11-09,extreme_return,0.04935488885434469,log=0.0482 z_robust=5.5 z_cond=2.8,,,not investigated (benchmark index flag),
+dax,2021-11-26,extreme_return,-0.04152160010252548,log=-0.0424 z_robust=-5.0 z_cond=-7.4,,,not investigated (benchmark index flag),
+dax,2021-11-26,overnight_gap,-0.0335519959190802,open=15383.9 prev_close=15917.98 z_gap=-7.3,,,not investigated (benchmark index flag),
+dax,2022-02-24,overnight_gap,-0.04387493712136126,open=13989.41 prev_close=14631.36 z_gap=-9.5,,,not investigated (benchmark index flag),
+dax,2022-03-04,extreme_return,-0.044082520586345764,log=-0.0451 z_robust=-5.3 z_cond=-2.4,,,not investigated (benchmark index flag),
+dax,2022-03-07,overnight_gap,-0.03669162872464404,open=12614.08 prev_close=13094.54 z_gap=-8.0,,,not investigated (benchmark index flag),
+dax,2022-03-09,extreme_return,0.07921281283340775,log=0.0762 z_robust=8.7 z_cond=3.7,,,not investigated (benchmark index flag),
+dax,2022-03-09,overnight_gap,0.029891259875104215,open=13215.06 prev_close=12831.51 z_gap=6.1,,,not investigated (benchmark index flag),
+dax,2025-04-04,extreme_return,-0.049530353325146215,log=-0.0508 z_robust=-5.9 z_cond=-3.5,,,not investigated (benchmark index flag),
+dax,2025-04-07,overnight_gap,-0.09156068389649707,open=18751.75 prev_close=20641.72 z_gap=-20.3,,,not investigated (benchmark index flag),
+dax,2025-04-10,extreme_return,0.045338591867776,log=0.0443 z_robust=5.0 z_cond=2.0,,,not investigated (benchmark index flag),
+dax,2025-04-10,overnight_gap,0.0781297023824048,open=21207.76 prev_close=19670.88 z_gap=15.7,,,not investigated (benchmark index flag),
+dax,2026-04-08,extreme_return,0.050565427616496184,log=0.0493 z_robust=5.6 z_cond=3.5,,,not investigated (benchmark index flag),
+dax,2026-04-08,overnight_gap,0.0479992880075073,open=24021.81 prev_close=22921.59 z_gap=9.8,,,not investigated (benchmark index flag),
+dax_price,2015-08-24,extreme_return,-0.04702389974743948,log=-0.0482 z_robust=-5.6 z_cond=-2.9,,,not investigated (benchmark index flag),
+dax_price,2015-08-24,overnight_gap,-0.03148837493134804,open=4920.01 prev_close=5079.97 z_gap=-6.7,,,not investigated (benchmark index flag),
+dax_price,2015-08-25,extreme_return,0.049718141988684295,log=0.0485 z_robust=5.5 z_cond=2.4,,,not investigated (benchmark index flag),
+dax_price,2016-01-04,extreme_return,-0.042778615701137834,log=-0.0437 z_robust=-5.1 z_cond=-2.8,,,not investigated (benchmark index flag),
+dax_price,2016-06-24,extreme_return,-0.06823241585316053,log=-0.0707 z_robust=-8.2 z_cond=-5.1,,,not investigated (benchmark index flag),
+dax_price,2016-06-24,overnight_gap,-0.09938456487094682,open=4498.43 prev_close=4994.84 z_gap=-21.9,,,not investigated (benchmark index flag),
+dax_price,2016-11-09,overnight_gap,-0.028660466666013296,open=4955.92 prev_close=5102.15 z_gap=-6.1,,,not investigated (benchmark index flag),
+dax_price,2017-01-02,missing_session,,regular Xetra session delivered as an all-null row,potential_data_error,^GDAXI (DAX P) has a value that day,potential_data_error (provider gap),outside the Siemens Energy window: no impact on VOLTA
+dax_price,2017-04-24,extreme_return,0.033767286288757914,log=0.0332 z_robust=3.7 z_cond=6.5,,,not investigated (benchmark index flag),
+dax_price,2017-09-04,missing_session,,regular Xetra session delivered as an all-null row,potential_data_error,^GDAXI (DAX P) has a value that day,potential_data_error (provider gap),outside the Siemens Energy window: no impact on VOLTA
+dax_price,2018-02-06,overnight_gap,-0.03584360307350032,open=5780.86 prev_close=5995.77 z_gap=-7.7,,,not investigated (benchmark index flag),
+dax_price,2020-02-24,extreme_return,-0.04006080406420187,log=-0.0409 z_robust=-4.8 z_cond=-4.7,,,not investigated (benchmark index flag),
+dax_price,2020-02-28,overnight_gap,-0.03845832166662411,open=5288.46 prev_close=5499.98 z_gap=-8.2,,,not investigated (benchmark index flag),
+dax_price,2020-03-09,extreme_return,-0.07945070922124031,log=-0.0828 z_robust=-9.6 z_cond=-4.6,,,not investigated (benchmark index flag),
+dax_price,2020-03-09,overnight_gap,-0.07377538014180529,open=4752.44 prev_close=5130.98 z_gap=-16.0,,,not investigated (benchmark index flag),
+dax_price,2020-03-12,extreme_return,-0.12239699502834944,log=-0.1306 z_robust=-15.1 z_cond=-5.2,,,not investigated (benchmark index flag),
+dax_price,2020-03-12,overnight_gap,-0.05507175167176337,open=4384.76 prev_close=4640.31 z_gap=-11.9,,,not investigated (benchmark index flag),
+dax_price,2020-03-13,overnight_gap,0.03492086878583622,open=4214.56 prev_close=4072.35 z_gap=7.1,,,not investigated (benchmark index flag),
+dax_price,2020-03-16,extreme_return,-0.05304196962903762,log=-0.0545 z_robust=-6.3 z_cond=-1.4,,,not investigated (benchmark index flag),
+dax_price,2020-03-16,overnight_gap,-0.05454297354724269,open=3880.08 prev_close=4103.92 z_gap=-11.8,,,not investigated (benchmark index flag),
+dax_price,2020-03-17,overnight_gap,0.04559677220140812,open=4063.44 prev_close=3886.24 z_gap=9.2,,,not investigated (benchmark index flag),
+dax_price,2020-03-18,extreme_return,-0.055510536885390316,log=-0.0571 z_robust=-6.6 z_cond=-1.4,,,not investigated (benchmark index flag),
+dax_price,2020-03-18,overnight_gap,-0.03642485768787462,open=3828.92 prev_close=3973.66 z_gap=-7.8,,,not investigated (benchmark index flag),
+dax_price,2020-03-20,overnight_gap,0.054564974348793704,open=4037.17 prev_close=3828.28 z_gap=11.0,,,not investigated (benchmark index flag),
+dax_price,2020-03-23,overnight_gap,-0.043971824173166474,open=3794.82 prev_close=3969.36 z_gap=-9.4,,,not investigated (benchmark index flag),
+dax_price,2020-03-24,extreme_return,0.10975920450246668,log=0.1041 z_robust=11.9 z_cond=2.7,,,not investigated (benchmark index flag),
+dax_price,2020-03-24,overnight_gap,0.05730505652530837,open=4108.55 prev_close=3885.87 z_gap=11.5,,,not investigated (benchmark index flag),
+dax_price,2020-04-01,overnight_gap,-0.032726054286082995,open=4272.42 prev_close=4416.97 z_gap=-7.0,,,not investigated (benchmark index flag),
+dax_price,2020-04-06,extreme_return,0.05767377936467444,log=0.0561 z_robust=6.4 z_cond=1.5,,,not investigated (benchmark index flag),
+dax_price,2020-04-06,overnight_gap,0.03813511292470739,open=4396.17 prev_close=4234.68 z_gap=7.7,,,not investigated (benchmark index flag),
+dax_price,2020-04-07,overnight_gap,0.03860537496846317,open=4651.82 prev_close=4478.91 z_gap=7.8,,,not investigated (benchmark index flag),
+dax_price,2020-04-17,overnight_gap,0.02968638771579668,open=4715.49 prev_close=4579.54 z_gap=6.0,,,not investigated (benchmark index flag),
+dax_price,2020-05-04,overnight_gap,-0.029276110394205745,open=4663.94 prev_close=4804.6 z_gap=-6.3,,,not investigated (benchmark index flag),
+dax_price,2020-05-18,extreme_return,0.05671957625977142,log=0.0552 z_robust=6.3 z_cond=2.2,,,not investigated (benchmark index flag),
+dax_price,2020-06-11,extreme_return,-0.04476086176138849,log=-0.0458 z_robust=-5.3 z_cond=-2.0,,,not investigated (benchmark index flag),
+dax_price,2020-09-21,extreme_return,-0.043748977066940586,log=-0.0447 z_robust=-5.2 z_cond=-4.0,,,not investigated (benchmark index flag),
+dax_price,2020-11-09,extreme_return,0.04933620413551032,log=0.0482 z_robust=5.5 z_cond=2.8,,,not investigated (benchmark index flag),
+dax_price,2021-11-26,extreme_return,-0.04152195632522948,log=-0.0424 z_robust=-5.0 z_cond=-7.4,,,not investigated (benchmark index flag),
+dax_price,2021-11-26,overnight_gap,-0.03355297587896666,open=6500.4 prev_close=6726.08 z_gap=-7.2,,,not investigated (benchmark index flag),
+dax_price,2022-02-24,overnight_gap,-0.04384447912577105,open=5893.8 prev_close=6164.06 z_gap=-9.4,,,not investigated (benchmark index flag),
+dax_price,2022-03-04,extreme_return,-0.04402712987544111,log=-0.0450 z_robust=-5.3 z_cond=-2.4,,,not investigated (benchmark index flag),
+dax_price,2022-03-07,overnight_gap,-0.03666510171860293,open=5314.42 prev_close=5516.69 z_gap=-7.9,,,not investigated (benchmark index flag),
+dax_price,2022-03-09,extreme_return,0.07915870405348646,log=0.0762 z_robust=8.7 z_cond=3.7,,,not investigated (benchmark index flag),
+dax_price,2022-03-09,overnight_gap,0.029878992946034133,open=5566.98 prev_close=5405.47 z_gap=6.0,,,not investigated (benchmark index flag),
+dax_price,2025-04-04,extreme_return,-0.0495303488184794,log=-0.0508 z_robust=-5.9 z_cond=-3.5,,,not investigated (benchmark index flag),
+dax_price,2025-04-07,overnight_gap,-0.09156053573461154,open=7182.94 prev_close=7906.9 z_gap=-20.1,,,not investigated (benchmark index flag),
+dax_price,2025-04-10,overnight_gap,0.0756693412890741,open=8105.19 prev_close=7535.02 z_gap=15.1,,,not investigated (benchmark index flag),
+dax_price,2026-04-08,extreme_return,0.050565460826283326,log=0.0493 z_robust=5.6 z_cond=3.5,,,not investigated (benchmark index flag),
+dax_price,2026-04-08,overnight_gap,0.04799949429856731,open=8952.63 prev_close=8542.59 z_gap=9.7,,,not investigated (benchmark index flag),
+siemens_energy,2021-03-19,volume_spike,10020335.0,volume_z=6.6 vs trailing 60 sessions,unknown_anomaly,,likely_genuine (calendar effect),quarterly/triple-witching expiry or index rebalancing date (third Friday of Mar/Jun/Sep/Dec)
+siemens_energy,2021-07-15,extreme_return,-0.11093867186952433,log=-0.1176 z_robust=-4.8 z_cond=-6.5,"genuine_market_movement (idiosyncratic, volume-confirmed)",bench_z=-1.2 bench_ret=-1.01%; volume_z=4.9; next_log=-0.0096,genuine_market_movement,to confirm: no press source checked in Phase 1
+siemens_energy,2021-09-08,extreme_return,-0.08092946430095249,log=-0.0844 z_robust=-3.5 z_cond=-5.2,"genuine_market_movement (idiosyncratic, volume-confirmed)",bench_z=-1.8 bench_ret=-1.47%; volume_z=5.0; next_log=-0.0009,genuine_market_movement,to confirm: no press source checked in Phase 1
+siemens_energy,2021-09-08,volume_spike,6081550.0,volume_z=5.0 vs trailing 60 sessions,unknown_anomaly,,genuine_market_movement,same day as a verified extreme move
+siemens_energy,2022-01-21,extreme_return,-0.16630342341346516,log=-0.1819 z_robust=-7.4 z_cond=-10.4,"genuine_market_movement (idiosyncratic, volume-confirmed)",bench_z=-2.3 bench_ret=-1.94%; volume_z=8.3; next_log=-0.0584,genuine_market_movement,to confirm: no press source checked in Phase 1
+siemens_energy,2022-01-21,overnight_gap,-0.057541412380122114,open=21.62 prev_close=22.94 z_gap=-6.2,unknown_anomaly,,genuine_market_movement,"OHLC consistent, no reversal pattern; gap is the opening leg of the session move"
+siemens_energy,2022-01-21,volume_spike,21235798.0,volume_z=8.3 vs trailing 60 sessions,unknown_anomaly,,genuine_market_movement,same day as a verified extreme move
+siemens_energy,2022-09-16,volume_spike,19786926.0,volume_z=5.5 vs trailing 60 sessions,unknown_anomaly,,likely_genuine (calendar effect),quarterly/triple-witching expiry or index rebalancing date (third Friday of Mar/Jun/Sep/Dec)
+siemens_energy,2023-03-16,volume_spike,8934641.0,volume_z=6.2 vs trailing 60 sessions,unknown_anomaly,,unknown_anomaly,not individually investigated
+siemens_energy,2023-03-23,volume_spike,7887331.0,volume_z=5.3 vs trailing 60 sessions,unknown_anomaly,,unknown_anomaly,not individually investigated
+siemens_energy,2023-06-23,extreme_return,-0.37339610859147754,log=-0.4674 z_robust=-19.0 z_cond=-30.8,"genuine_market_movement (idiosyncratic, volume-confirmed)",bench_z=-1.2 bench_ret=-0.99%; volume_z=8.4; next_log=-0.0207,genuine_market_movement,Profit guidance withdrawn after Siemens Gamesa quality review; Reuters: shares closed down 37.3% (https://sg.finance.yahoo.com/news/siemens-energy-ceo-setback-turbine-061428548.html)
+siemens_energy,2023-06-23,overnight_gap,-0.3575705731394354,open=15.02 prev_close=23.38 z_gap=-45.0,unknown_anomaly,,genuine_market_movement,"OHLC consistent, no reversal pattern; gap is the opening leg of the session move"
+siemens_energy,2023-06-23,volume_spike,34211648.0,volume_z=8.4 vs trailing 60 sessions,unknown_anomaly,,genuine_market_movement,same day as a verified extreme move
+siemens_energy,2023-06-26,volume_spike,12731838.0,volume_z=5.2 vs trailing 60 sessions,unknown_anomaly,,unknown_anomaly,not individually investigated
+siemens_energy,2023-10-26,extreme_return,-0.35492951477711543,log=-0.4384 z_robust=-17.8 z_cond=-20.2,"genuine_market_movement (idiosyncratic, volume-confirmed)",bench_z=-1.3 bench_ret=-1.08%; volume_z=8.1; next_log=0.0861,genuine_market_movement,Talks with German government on state guarantees; CNBC: shares tumbled 35% (https://www.cnbc.com/2023/10/26/siemens-energy-shares-slide-32percent-after-company-seeks-support-from-german-government-.html)
+siemens_energy,2023-10-26,overnight_gap,-0.07042253521126762,open=9.9 prev_close=10.65 z_gap=-7.6,unknown_anomaly,,genuine_market_movement,"OHLC consistent, no reversal pattern; gap is the opening leg of the session move"
+siemens_energy,2023-10-26,volume_spike,39849532.0,volume_z=8.1 vs trailing 60 sessions,unknown_anomaly,,genuine_market_movement,same day as a verified extreme move
+siemens_energy,2023-10-27,volume_spike,22561484.0,volume_z=5.7 vs trailing 60 sessions,unknown_anomaly,,unknown_anomaly,not individually investigated
+siemens_energy,2023-10-30,overnight_gap,0.1663995726495726,open=8.734 prev_close=7.488 z_gap=15.4,unknown_anomaly,,genuine_market_movement,not individually investigated; no integrity issue on that row
+siemens_energy,2023-10-30,volume_spike,20751845.0,volume_z=5.3 vs trailing 60 sessions,unknown_anomaly,,unknown_anomaly,not individually investigated
+siemens_energy,2024-01-24,overnight_gap,0.0785340314136127,open=13.39 prev_close=12.415 z_gap=7.5,unknown_anomaly,,genuine_market_movement,not individually investigated; no integrity issue on that row
+siemens_energy,2024-05-08,extreme_return,0.12800003293987428,log=0.1204 z_robust=4.8 z_cond=5.7,"genuine_market_movement (idiosyncratic, volume-confirmed)",bench_z=0.4 bench_ret=0.37%; volume_z=3.5; next_log=0.0323,genuine_market_movement,to confirm: likely Q2 FY2024 results day; no press source checked in Phase 1
+siemens_energy,2024-05-08,overnight_gap,0.08000000000000007,open=21.6 prev_close=20.0 z_gap=7.6,unknown_anomaly,,genuine_market_movement,"OHLC consistent, no reversal pattern; gap is the opening leg of the session move"
+siemens_energy,2024-08-05,overnight_gap,-0.05955334987593053,open=22.74 prev_close=24.18 z_gap=-6.4,unknown_anomaly,,genuine_market_movement,not individually investigated; no integrity issue on that row
+siemens_energy,2024-11-13,extreme_return,0.18947370022339016,log=0.1735 z_robust=7.0 z_cond=7.6,"genuine_market_movement (idiosyncratic, volume-confirmed)",bench_z=-0.3 bench_ret=-0.16%; volume_z=3.3; next_log=-0.0026,genuine_market_movement,FY2024 results and raised 2028 targets; Sharecast: shares surged by almost a fifth (https://sharecast.com/amp/news/international-companies/siemens-energy-ups-mid-term-targets-after-stellar-results-shares-soar--18037315.html)
+siemens_energy,2024-11-13,overnight_gap,0.11681643132220798,open=43.5 prev_close=38.95 z_gap=11.0,unknown_anomaly,,genuine_market_movement,"OHLC consistent, no reversal pattern; gap is the opening leg of the session move"
+siemens_energy,2024-12-11,overnight_gap,-0.07066207734359187,open=45.9 prev_close=49.39 z_gap=-7.6,unknown_anomaly,,genuine_market_movement,not individually investigated; no integrity issue on that row
+siemens_energy,2025-01-27,extreme_return,-0.19946984956582114,log=-0.2225 z_robust=-9.1 z_cond=-6.2,"genuine_market_movement (idiosyncratic, volume-confirmed)",bench_z=-0.7 bench_ret=-0.53%; volume_z=4.5; next_log=0.0726,genuine_market_movement,DeepSeek AI sell-off hit power-equipment stocks; Morningstar: Siemens Energy down 20% (https://morningstar.ca/ca/news/259726/tech-stocks-slide-on-chinese-ai-disruption.aspx)
+siemens_energy,2025-01-27,overnight_gap,-0.16169648774022527,open=50.6 prev_close=60.36 z_gap=-18.0,unknown_anomaly,,genuine_market_movement,"OHLC consistent, no reversal pattern; gap is the opening leg of the session move"
+siemens_energy,2025-02-03,overnight_gap,-0.06120331950207481,open=54.3 prev_close=57.84 z_gap=-6.6,unknown_anomaly,,genuine_market_movement,not individually investigated; no integrity issue on that row
+siemens_energy,2025-03-05,overnight_gap,0.06497064579256363,open=54.42 prev_close=51.1 z_gap=6.2,unknown_anomaly,,genuine_market_movement,not individually investigated; no integrity issue on that row
+siemens_energy,2025-04-07,overnight_gap,-0.13636363636363635,open=42.75 prev_close=49.5 z_gap=-15.0,unknown_anomaly,,genuine_market_movement,not individually investigated; no integrity issue on that row
+siemens_energy,2025-04-10,overnight_gap,0.1029585798816568,open=55.92 prev_close=50.7 z_gap=9.7,unknown_anomaly,,genuine_market_movement,not individually investigated; no integrity issue on that row
+siemens_energy,2025-04-17,overnight_gap,0.10013860013860021,open=63.5 prev_close=57.72 z_gap=9.5,unknown_anomaly,,genuine_market_movement,not individually investigated; no integrity issue on that row
+siemens_energy,2025-09-19,volume_spike,20145317.0,volume_z=8.5 vs trailing 60 sessions,unknown_anomaly,,likely_genuine (calendar effect),quarterly/triple-witching expiry or index rebalancing date (third Friday of Mar/Jun/Sep/Dec)
+siemens_energy,2025-11-14,overnight_gap,0.11331024245423071,open=112.5 prev_close=101.05 z_gap=10.7,unknown_anomaly,,genuine_market_movement,not individually investigated; no integrity issue on that row
+siemens_energy,2025-11-14,volume_spike,5173579.0,volume_z=5.9 vs trailing 60 sessions,unknown_anomaly,,unknown_anomaly,not individually investigated
+siemens_energy,2025-11-21,overnight_gap,-0.06333630686886704,open=105.0 prev_close=112.1 z_gap=-6.8,unknown_anomaly,,genuine_market_movement,not individually investigated; no integrity issue on that row
+siemens_energy,2025-11-21,volume_spike,6164090.0,volume_z=5.5 vs trailing 60 sessions,unknown_anomaly,,unknown_anomaly,not individually investigated
+siemens_energy,2025-11-24,volume_spike,11628020.0,volume_z=8.5 vs trailing 60 sessions,unknown_anomaly,,unknown_anomaly,not individually investigated
+siemens_energy,2025-12-19,volume_spike,8110080.0,volume_z=9.4 vs trailing 60 sessions,unknown_anomaly,,likely_genuine (calendar effect),quarterly/triple-witching expiry or index rebalancing date (third Friday of Mar/Jun/Sep/Dec)
+siemens_energy,2026-03-09,overnight_gap,-0.08747913188647738,open=136.65 prev_close=149.75 z_gap=-9.4,unknown_anomaly,,genuine_market_movement,not individually investigated; no integrity issue on that row
+siemens_energy,2026-04-01,overnight_gap,0.1036906854130053,open=157.0 prev_close=142.25 z_gap=9.8,unknown_anomaly,,genuine_market_movement,not individually investigated; no integrity issue on that row
+siemens_energy,2026-04-08,overnight_gap,0.10166508731555424,open=162.76 prev_close=147.74 z_gap=9.6,unknown_anomaly,,genuine_market_movement,not individually investigated; no integrity issue on that row
+siemens_energy,2026-07-07,overnight_gap,-0.057028866463271544,open=160.72 prev_close=170.44 z_gap=-6.1,unknown_anomaly,,genuine_market_movement,not individually investigated; no integrity issue on that row
+siemens_energy,2026-10-15,overnight_gap,-0.07096392667060902,open=125.68 prev_close=135.28 z_gap=-7.6,unknown_anomaly,,genuine_market_movement,not individually investigated; no integrity issue on that row
+siemens_energy,2026-11-04,volume_spike,6409153.0,volume_z=5.2 vs trailing 60 sessions,unknown_anomaly,,unknown_anomaly,not individually investigated
+siemens_energy,2026-11-11,overnight_gap,0.07643524699599458,open=129.0 prev_close=119.84 z_gap=7.3,unknown_anomaly,,genuine_market_movement,not individually investigated; no integrity issue on that row
+siemens_energy,2026-11-26,incomplete_session,,close and adj_close null; open/high/low/volume present,potential_data_error,"Stooq close 117.00; Yahoo meta regularMarketPrice=117. Re-download at 2026-11-27 20:50 Berlin: close 117 filled AND volume revised 1,876,450 -> 1,879,197","provider_lag (bar finalised later, volume revised)",excluded from validated data; re-download after 18:00 CET

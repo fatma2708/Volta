@@ -1,0 +1,26 @@
+name: tests
+
+on: [push, pull_request]
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Dépendances
+        run: pip install -r requirements-dev.txt
+      - name: Phase 1, données
+        working-directory: data-research
+        run: pytest -q
+      - name: Phase 2, modélisation (reconstruction complète puis tests)
+        working-directory: analytics
+        run: bash run_all.sh
+      - name: Phase 3, dashboard
+        working-directory: app
+        run: pytest -q
+      - name: Les sorties reconstruites sont identiques à celles du dépôt
+        run: git diff --stat --exit-code -- analytics/data app/data ':!analytics/data/manifest_features.json'

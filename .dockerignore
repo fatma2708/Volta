@@ -1,0 +1,4 @@
+*
+!app/
+app/tests/
+app/**/__pycache__/

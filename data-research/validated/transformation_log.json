@@ -1,0 +1,98 @@
+[
+  {
+    "slug": "dax_price",
+    "date": "2015-12-25",
+    "action": "dropped_row",
+    "reason": "all OHLCV values null (phantom row)"
+  },
+  {
+    "slug": "dax_price",
+    "date": "2017-01-02",
+    "action": "dropped_row",
+    "reason": "all OHLCV values null (phantom row)"
+  },
+  {
+    "slug": "dax_price",
+    "date": "2017-06-05",
+    "action": "dropped_row",
+    "reason": "all OHLCV values null (phantom row)"
+  },
+  {
+    "slug": "dax_price",
+    "date": "2017-09-04",
+    "action": "dropped_row",
+    "reason": "all OHLCV values null (phantom row)"
+  },
+  {
+    "slug": "dax_price",
+    "date": "2017-10-03",
+    "action": "dropped_row",
+    "reason": "all OHLCV values null (phantom row)"
+  },
+  {
+    "slug": "dax_price",
+    "date": "2017-10-31",
+    "action": "dropped_row",
+    "reason": "all OHLCV values null (phantom row)"
+  },
+  {
+    "slug": "dax_price",
+    "date": "2018-05-21",
+    "action": "dropped_row",
+    "reason": "all OHLCV values null (phantom row)"
+  },
+  {
+    "slug": "dax_price",
+    "date": null,
+    "action": "normalized_prices",
+    "reason": "float32 artefacts converted to shortest decimal (e.g. 18.96500015258789 -> 18.965)"
+  },
+  {
+    "slug": "dax",
+    "date": "2015-12-25",
+    "action": "dropped_row",
+    "reason": "all OHLCV values null (phantom row)"
+  },
+  {
+    "slug": "dax",
+    "date": "2017-06-05",
+    "action": "dropped_row",
+    "reason": "all OHLCV values null (phantom row)"
+  },
+  {
+    "slug": "dax",
+    "date": "2017-10-03",
+    "action": "dropped_row",
+    "reason": "all OHLCV values null (phantom row)"
+  },
+  {
+    "slug": "dax",
+    "date": "2017-10-31",
+    "action": "dropped_row",
+    "reason": "all OHLCV values null (phantom row)"
+  },
+  {
+    "slug": "dax",
+    "date": "2018-05-21",
+    "action": "dropped_row",
+    "reason": "all OHLCV values null (phantom row)"
+  },
+  {
+    "slug": "dax",
+    "date": null,
+    "action": "normalized_prices",
+    "reason": "float32 artefacts converted to shortest decimal (e.g. 18.96500015258789 -> 18.965)"
+  },
+  {
+    "slug": "siemens_energy",
+    "date": "2026-11-26",
+    "action": "dropped_row",
+    "reason": "close and adj_close null while open/high/low present: incomplete session"
+  },
+  {
+    "slug": "siemens_energy",
+    "date": null,
+    "action": "normalized_prices",
+    "reason": "float32 artefacts converted to shortest decimal (e.g. 18.96500015258789 -> 18.965)"
+  }
+]

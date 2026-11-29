@@ -1,0 +1,17 @@
+{
+  "provider": "Yahoo Finance (unofficial chart API v8)",
+  "endpoint": "https://query2.finance.yahoo.com/v8/finance/chart/{symbol}",
+  "symbol": "^GDAXIP",
+  "params": {
+    "period1": "1420070400",
+    "period2": "9999999999",
+    "interval": "1d",
+    "events": "div,split",
+    "includeAdjustedClose": "true"
+  },
+  "http_status": 200,
+  "retrieved_at_utc": "2026-11-27T07:36:50.109Z",
+  "sha256": "6aa4d0609b6d7e36de28020e504d19476ac289c62377dbe07ae596472a6c8187",
+  "bytes": 281755,
+  "note": "retrieved in the user's Chrome session (Claude in Chrome), transferred via secret gist"
+}

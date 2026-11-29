@@ -1,0 +1,17 @@
+{
+  "provider": "Yahoo Finance (unofficial chart API v8)",
+  "endpoint": "https://query2.finance.yahoo.com/v8/finance/chart/{symbol}",
+  "symbol": "ENR.DE",
+  "params": {
+    "period1": "0",
+    "period2": "9999999999",
+    "interval": "1d",
+    "events": "div,split",
+    "includeAdjustedClose": "true"
+  },
+  "http_status": 200,
+  "retrieved_at_utc": "2026-11-27T07:36:33.362Z",
+  "sha256": "4f6671c53d2bc3b6ab8e664d2965e586fa04a13896bb53484a8153bcc7ced513",
+  "bytes": 169777,
+  "note": "retrieved in the user's Chrome session (Claude in Chrome), transferred via secret gist"
+}

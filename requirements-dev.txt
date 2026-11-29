@@ -1,0 +1,4 @@
+# Installe tout ce qu’il faut pour reproduire les trois phases et lancer tous les tests.
+-r data-research/requirements.txt
+-r analytics/requirements.txt
+-r app/requirements.txt

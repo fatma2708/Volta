@@ -1,0 +1,583 @@
+{
+  "generated_at_utc": "2026-11-27T19:54:30+00:00",
+  "instruments": {
+    "dax_price": {
+      "slug": "dax_price",
+      "symbol": "^GDAXIP",
+      "name": "DAX K",
+      "exchange": "XETRA",
+      "currency": "EUR",
+      "instrument_type": "INDEX",
+      "timezone": "Europe/Berlin",
+      "schema": {
+        "rows": 3027,
+        "columns": {
+          "symbol": "str",
+          "date": "datetime64[s]",
+          "timestamp_utc": "int64",
+          "session_start_local": "str",
+          "open": "float64",
+          "high": "float64",
+          "low": "float64",
+          "close": "float64",
+          "adj_close": "float64",
+          "volume": "Int64",
+          "currency": "str"
+        },
+        "missing_per_column": {
+          "symbol": 0,
+          "date": 0,
+          "timestamp_utc": 0,
+          "session_start_local": 0,
+          "open": 7,
+          "high": 7,
+          "low": 7,
+          "close": 7,
+          "adj_close": 7,
+          "volume": 7,
+          "currency": 0
+        },
+        "first_date": "2015-01-02",
+        "last_date": "2026-11-26",
+        "units": {
+          "prices": "index points",
+          "volume": "not meaningful for an index"
+        }
+      },
+      "integrity": {
+        "duplicate_dates": 0,
+        "timestamps_strictly_increasing": true,
+        "weekend_rows": 0,
+        "session_start_local_times": {
+          "09:00": 3013,
+          "08:00": 14
+        },
+        "phantom_rows_all_null": [
+          {
+            "date": "2015-12-25",
+            "xetra_holiday": "Christmas Day"
+          },
+          {
+            "date": "2017-01-02",
+            "xetra_holiday": null
+          },
+          {
+            "date": "2017-06-05",
+            "xetra_holiday": "Whit Monday (closed until 2021)"
+          },
+          {
+            "date": "2017-09-04",
+            "xetra_holiday": null
+          },
+          {
+            "date": "2017-10-03",
+            "xetra_holiday": "German Unity Day (closed until 2021)"
+          },
+          {
+            "date": "2017-10-31",
+            "xetra_holiday": "Reformation Day 2017 (one-off)"
+          },
+          {
+            "date": "2018-05-21",
+            "xetra_holiday": "Whit Monday (closed until 2021)"
+          }
+        ],
+        "partial_rows_close_null": []
+      },
+      "calendar": {
+        "valid_sessions": 3020,
+        "expected_xetra_sessions": 3022,
+        "missing_sessions": [
+          "2017-01-02",
+          "2017-09-04"
+        ],
+        "sessions_on_rule_holidays_or_weekends": []
+      },
+      "numeric": {
+        "non_finite_prices": 0,
+        "non_positive_prices": 0,
+        "negative_volume": 0,
+        "zero_volume_rows": 2345,
+        "first_nonzero_volume_date": "2024-03-11"
+      },
+      "ohlc": {
+        "violations_per_rule": {
+          "high_ge_open": 0,
+          "high_ge_close": 0,
+          "high_ge_low": 0,
+          "low_le_open": 0,
+          "low_le_close": 0,
+          "prices_positive": 0
+        },
+        "rows_with_violation": [],
+        "flat_bars": []
+      },
+      "returns": {
+        "basis": "log returns on adj_close between consecutive valid sessions",
+        "n": 3019,
+        "mean_daily": 0.0002005428496557136,
+        "std_daily": 0.011955203448494982,
+        "annualized_vol_full_sample": 0.1897829711873971,
+        "skew": -0.5546812739330963,
+        "excess_kurtosis": 9.832193966457911,
+        "min": {
+          "date": "2020-03-12",
+          "log": -0.130560945948071,
+          "simple": -0.12239699502834944
+        },
+        "max": {
+          "date": "2020-03-24",
+          "log": 0.10414305891024078,
+          "simple": 0.10975920450246668
+        },
+        "flagged_returns": 21,
+        "flagged_gaps": 26,
+        "volume_spikes": 0,
+        "multi_session_returns": 2,
+        "thresholds": {
+          "robust_z": 5.0,
+          "conditional_z": 4.0,
+          "ewma_lambda": 0.94,
+          "gap_robust_z": 6.0,
+          "volume_robust_z": 5.0
+        }
+      },
+      "adjustment": {
+        "events": [],
+        "factor_steps": [],
+        "events_without_factor_step": [],
+        "adj_equals_close_after_last_event": null,
+        "close_is": "split-adjusted, not dividend-adjusted (Yahoo definition)"
+      },
+      "last_bar": {
+        "retrieved_at_local": "2026-11-27 08:36:50.109000+01:00",
+        "last_valid_session": "2026-11-26",
+        "last_valid_session_may_be_partial": false
+      },
+      "source_file": {
+        "path": "raw/yahoo/20261127T073600Z/dax_price_raw.json",
+        "sha256": "6aa4d0609b6d7e36de28020e504d19476ac289c62377dbe07ae596472a6c8187",
+        "retrieved_at_utc": "2026-11-27T07:36:50.109Z",
+        "url": null,
+        "params": {
+          "period1": "1420070400",
+          "period2": "9999999999",
+          "interval": "1d",
+          "events": "div,split",
+          "includeAdjustedClose": "true"
+        }
+      }
+    },
+    "dax": {
+      "slug": "dax",
+      "symbol": "^GDAXI",
+      "name": "DAX P",
+      "exchange": "XETRA",
+      "currency": "EUR",
+      "instrument_type": "INDEX",
+      "timezone": "Europe/Berlin",
+      "schema": {
+        "rows": 3027,
+        "columns": {
+          "symbol": "str",
+          "date": "datetime64[s]",
+          "timestamp_utc": "int64",
+          "session_start_local": "str",
+          "open": "float64",
+          "high": "float64",
+          "low": "float64",
+          "close": "float64",
+          "adj_close": "float64",
+          "volume": "Int64",
+          "currency": "str"
+        },
+        "missing_per_column": {
+          "symbol": 0,
+          "date": 0,
+          "timestamp_utc": 0,
+          "session_start_local": 0,
+          "open": 5,
+          "high": 5,
+          "low": 5,
+          "close": 5,
+          "adj_close": 5,
+          "volume": 5,
+          "currency": 0
+        },
+        "first_date": "2015-01-02",
+        "last_date": "2026-11-26",
+        "units": {
+          "prices": "index points",
+          "volume": "not meaningful for an index"
+        },
+        "full_history_available_from": "1987-12-30"
+      },
+      "integrity": {
+        "duplicate_dates": 0,
+        "timestamps_strictly_increasing": true,
+        "weekend_rows": 0,
+        "session_start_local_times": {
+          "09:00": 3013,
+          "08:00": 14
+        },
+        "phantom_rows_all_null": [
+          {
+            "date": "2015-12-25",
+            "xetra_holiday": "Christmas Day"
+          },
+          {
+            "date": "2017-06-05",
+            "xetra_holiday": "Whit Monday (closed until 2021)"
+          },
+          {
+            "date": "2017-10-03",
+            "xetra_holiday": "German Unity Day (closed until 2021)"
+          },
+          {
+            "date": "2017-10-31",
+            "xetra_holiday": "Reformation Day 2017 (one-off)"
+          },
+          {
+            "date": "2018-05-21",
+            "xetra_holiday": "Whit Monday (closed until 2021)"
+          }
+        ],
+        "partial_rows_close_null": []
+      },
+      "calendar": {
+        "valid_sessions": 3022,
+        "expected_xetra_sessions": 3022,
+        "missing_sessions": [],
+        "sessions_on_rule_holidays_or_weekends": []
+      },
+      "numeric": {
+        "non_finite_prices": 0,
+        "non_positive_prices": 0,
+        "negative_volume": 0,
+        "zero_volume_rows": 13,
+        "first_nonzero_volume_date": "2015-01-02"
+      },
+      "ohlc": {
+        "violations_per_rule": {
+          "high_ge_open": 0,
+          "high_ge_close": 0,
+          "high_ge_low": 0,
+          "low_le_open": 0,
+          "low_le_close": 0,
+          "prices_positive": 0
+        },
+        "rows_with_violation": [],
+        "flat_bars": []
+      },
+      "returns": {
+        "basis": "log returns on adj_close between consecutive valid sessions",
+        "n": 3021,
+        "mean_daily": 0.0003140293822524,
+        "std_daily": 0.011954663292654365,
+        "annualized_vol_full_sample": 0.18977439647925615,
+        "skew": -0.5580953408312064,
+        "excess_kurtosis": 9.86225177892591,
+        "min": {
+          "date": "2020-03-12",
+          "log": -0.13054860415614833,
+          "simple": -0.12238616376783285
+        },
+        "max": {
+          "date": "2020-03-24",
+          "log": 0.1041428867104024,
+          "simple": 0.10975901340212668
+        },
+        "flagged_returns": 22,
+        "flagged_gaps": 27,
+        "volume_spikes": 0,
+        "multi_session_returns": 0,
+        "thresholds": {
+          "robust_z": 5.0,
+          "conditional_z": 4.0,
+          "ewma_lambda": 0.94,
+          "gap_robust_z": 6.0,
+          "volume_robust_z": 5.0
+        }
+      },
+      "adjustment": {
+        "events": [],
+        "factor_steps": [],
+        "events_without_factor_step": [],
+        "adj_equals_close_after_last_event": null,
+        "close_is": "split-adjusted, not dividend-adjusted (Yahoo definition)"
+      },
+      "last_bar": {
+        "retrieved_at_local": "2026-11-27 08:36:33.621000+01:00",
+        "last_valid_session": "2026-11-26",
+        "last_valid_session_may_be_partial": false
+      },
+      "source_file": {
+        "path": "raw/yahoo/20261127T073600Z/dax_raw.json",
+        "sha256": "800477e4925acd86f90b50614373ae343c5f365bdd1d105f8c79db6fa67d4edb",
+        "retrieved_at_utc": "2026-11-27T07:36:33.621Z",
+        "url": null,
+        "params": {
+          "period1": "1420070400",
+          "period2": "9999999999",
+          "interval": "1d",
+          "events": "div,split",
+          "includeAdjustedClose": "true"
+        }
+      }
+    },
+    "siemens_energy": {
+      "slug": "siemens_energy",
+      "symbol": "ENR.DE",
+      "name": "Siemens Energy AG",
+      "exchange": "XETRA",
+      "currency": "EUR",
+      "instrument_type": "EQUITY",
+      "timezone": "Europe/Berlin",
+      "schema": {
+        "rows": 1571,
+        "columns": {
+          "symbol": "str",
+          "date": "datetime64[s]",
+          "timestamp_utc": "int64",
+          "session_start_local": "str",
+          "open": "float64",
+          "high": "float64",
+          "low": "float64",
+          "close": "float64",
+          "adj_close": "float64",
+          "volume": "Int64",
+          "currency": "str"
+        },
+        "missing_per_column": {
+          "symbol": 0,
+          "date": 0,
+          "timestamp_utc": 0,
+          "session_start_local": 0,
+          "open": 0,
+          "high": 0,
+          "low": 0,
+          "close": 1,
+          "adj_close": 1,
+          "volume": 0,
+          "currency": 0
+        },
+        "first_date": "2020-09-29",
+        "last_date": "2026-11-26",
+        "units": {
+          "prices": "EUR per share",
+          "volume": "shares (Xetra)"
+        }
+      },
+      "integrity": {
+        "duplicate_dates": 0,
+        "timestamps_strictly_increasing": true,
+        "weekend_rows": 0,
+        "session_start_local_times": {
+          "09:00": 1557,
+          "08:00": 14
+        },
+        "phantom_rows_all_null": [],
+        "partial_rows_close_null": [
+          {
+            "date": "2026-11-26",
+            "open": 119.4800033569336,
+            "high": 119.5,
+            "low": 116.76000213623047,
+            "volume": 1876450
+          }
+        ],
+        "sessions_starting_08_00": [
+          "2021-12-30",
+          "2022-12-30",
+          "2023-05-18",
+          "2023-05-29",
+          "2023-10-03",
+          "2023-12-29",
+          "2024-05-09",
+          "2024-05-20",
+          "2024-10-03",
+          "2024-12-30",
+          "2025-05-29",
+          "2025-06-09",
+          "2025-10-03",
+          "2025-12-30"
+        ]
+      },
+      "calendar": {
+        "valid_sessions": 1570,
+        "expected_xetra_sessions": 1570,
+        "missing_sessions": [],
+        "sessions_on_rule_holidays_or_weekends": [],
+        "first_trading_day_not_in_data": {
+          "date": "2020-09-28",
+          "first_price_eur": 22.01,
+          "source": "https://xetra.com/xetra-en/instruments/shares/listing-and-introduction/Siemens-Energy-AG-2262102"
+        }
+      },
+      "numeric": {
+        "non_finite_prices": 0,
+        "non_positive_prices": 0,
+        "negative_volume": 0,
+        "zero_volume_rows": 0,
+        "first_nonzero_volume_date": "2020-09-29"
+      },
+      "ohlc": {
+        "violations_per_rule": {
+          "high_ge_open": 0,
+          "high_ge_close": 0,
+          "high_ge_low": 0,
+          "low_le_open": 0,
+          "low_le_close": 0,
+          "prices_positive": 0
+        },
+        "rows_with_violation": [],
+        "flat_bars": []
+      },
+      "returns": {
+        "basis": "log returns on adj_close between consecutive valid sessions",
+        "n": 1569,
+        "mean_daily": 0.0010458609815507918,
+        "std_daily": 0.03338911848641495,
+        "annualized_vol_full_sample": 0.5300358240643399,
+        "skew": -3.3589625909110006,
+        "excess_kurtosis": 45.54791036989615,
+        "min": {
+          "date": "2023-06-23",
+          "log": -0.46744069012820333,
+          "simple": -0.37339610859147754
+        },
+        "max": {
+          "date": "2024-11-13",
+          "log": 0.17351094057394167,
+          "simple": 0.18947370022339016
+        },
+        "flagged_returns": 8,
+        "flagged_gaps": 23,
+        "volume_spikes": 17,
+        "multi_session_returns": 0,
+        "thresholds": {
+          "robust_z": 5.0,
+          "conditional_z": 4.0,
+          "ewma_lambda": 0.94,
+          "gap_robust_z": 6.0,
+          "volume_robust_z": 5.0
+        }
+      },
+      "adjustment": {
+        "events": [
+          {
+            "event": "dividends",
+            "ex_date": "2022-02-25",
+            "amount": 0.1
+          },
+          {
+            "event": "dividends",
+            "ex_date": "2026-02-27",
+            "amount": 0.7
+          }
+        ],
+        "factor_steps": [
+          {
+            "date": "2022-02-25",
+            "implied_ratio": 0.9948679852940392,
+            "event": "dividends",
+            "amount": 0.1,
+            "prev_close": 19.485,
+            "expected_ratio_crsp": 0.9948678470618424,
+            "abs_diff": 1.3823219680020316e-07
+          },
+          {
+            "date": "2026-02-27",
+            "implied_ratio": 0.9957537761601457,
+            "event": "dividends",
+            "amount": 0.7,
+            "prev_close": 164.85,
+            "expected_ratio_crsp": 0.9957537154989384,
+            "abs_diff": 6.066120727954427e-08
+          }
+        ],
+        "events_without_factor_step": [],
+        "adj_equals_close_after_last_event": true,
+        "close_is": "split-adjusted, not dividend-adjusted (Yahoo definition)"
+      },
+      "last_bar": {
+        "retrieved_at_local": "2026-11-27 08:36:33.362000+01:00",
+        "last_valid_session": "2026-11-25",
+        "last_valid_session_may_be_partial": false
+      },
+      "source_file": {
+        "path": "raw/yahoo/20261127T073600Z/siemens_energy_raw.json",
+        "sha256": "4f6671c53d2bc3b6ab8e664d2965e586fa04a13896bb53484a8153bcc7ced513",
+        "retrieved_at_utc": "2026-11-27T07:36:33.362Z",
+        "url": null,
+        "params": {
+          "period1": "0",
+          "period2": "9999999999",
+          "interval": "1d",
+          "events": "div,split",
+          "includeAdjustedClose": "true"
+        }
+      },
+      "isin_verified_elsewhere": "DE000ENER6Y0"
+    }
+  },
+  "alignment": {
+    "price_vs_dax_price_index": {
+      "asset_col": "close",
+      "bench_col": "close",
+      "overlap": [
+        "2020-09-29",
+        "2026-11-25"
+      ],
+      "asset_only_dates": [],
+      "bench_only_dates": [],
+      "aligned_sessions": 1570,
+      "aligned_returns": 1569,
+      "corr_daily_log_returns": 0.44976738877555106,
+      "beta_full_sample_ols": 1.4114914092039712,
+      "ann_vol_asset": 0.5300235786255618,
+      "ann_vol_bench": 0.16889038034056011
+    },
+    "total_return_vs_dax_tr": {
+      "asset_col": "adj_close",
+      "bench_col": "close",
+      "overlap": [
+        "2020-09-29",
+        "2026-11-25"
+      ],
+      "asset_only_dates": [],
+      "bench_only_dates": [],
+      "aligned_sessions": 1570,
+      "aligned_returns": 1569,
+      "corr_daily_log_returns": 0.4497614527446229,
+      "beta_full_sample_ols": 1.4108595103382395,
+      "ann_vol_asset": 0.5300358240643399,
+      "ann_vol_bench": 0.16896769698970196
+    },
+    "dax_tr_minus_price_log_return_by_year": {
+      "2015": 0.025042213171348138,
+      "2016": 0.030376549731315095,
+      "2017": 0.019806289917584152,
+      "2018": 0.028710213798268214,
+      "2019": 0.03196180898069301,
+      "2020": 0.03052706893996593,
+      "2021": 0.023956573830433925,
+      "2022": 0.032699397907400396,
+      "2023": 0.032547255584855606,
+      "2024": 0.029598006609159455,
+      "2025": 0.025122214194329473,
+      "2026": 0.02606905127000303
+    }
+  },
+  "run": {
+    "executed_with": "scripts/data_audit.py on the restored bundle (raw/yahoo/20261127T073600Z); identical results to the earlier scripts/browser_audit.js run on the same payloads (checked: rows, missing sessions, flag counts, volatility, kurtosis, beta, correlation, dividend factors)",
+    "executed_in": "analysis workspace, 2026-11-27, after hash-checked restore from the gist",
+    "retrieved_at_local": "2026-11-27 08:36 Europe/Berlin (before the Xetra open)",
+    "raw_archive": "https://gist.github.com/fatma2708/e4fd9c51cfd48c88af5d4f16d6c6f4a5 (secret gist; restore with scripts/unpack_transfer_bundle.py)",
+    "provider": "Yahoo Finance chart API v8 (unofficial)"
+  },
+  "later_observations": {
+    "2026-11-27 20:50 Berlin redownload": "ENR.DE 2026-11-26 close now 117; volume revised 1,876,450 -> 1,879,197",
+    "stooq_cross_check": "inspected/stooq_vs_yahoo_sample.csv (33 sessions)"
+  }
+}

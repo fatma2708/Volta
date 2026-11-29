@@ -1,0 +1,7 @@
+__pycache__/
+.pytest_cache/
+*.pyc
+.venv/
+.DS_Store
+.ruff_cache/
+docs/schemas/sources/volta_lucid.json
