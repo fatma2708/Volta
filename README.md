@@ -88,8 +88,4 @@ La volatilité de ce titre vient surtout de sauts liés à l'actualité. Aucun m
 
 Le verdict est une aide à la lecture, pas une recommandation d'investissement.
 
-## Usage de l'IA
 
-J'ai écrit le code avec l'aide d'un assistant IA (Claude), ce que le test autorise. Les choix sont les miens : le titre, la source, les indicateurs, les seuils du verdict, et la règle de ne choisir aucun modèle d'après la période de test.
-
-Pour vérifier ce qui était produit, j'ai testé chaque calcul sur des cas dont je connais la réponse, par exemple une volatilité simulée à 30 % que les estimateurs doivent retrouver, et j'ai confronté les chiffres à des sources extérieures. Cela m'a fait corriger plusieurs erreurs : une moyenne mobile exponentielle initialisée avec un faux rendement nul, une simulation de test dont le prix repartait du même niveau chaque jour, et un verdict de backtest qui déclarait valide un modèle dont le test de Kupiec échouait. La première maquette de l'interface, générée avec un outil de design, contenait des chiffres inventés : je les ai tous remplacés par les valeurs calculées.
